@@ -1,0 +1,137 @@
+Mask R-CNN
+
+https://arxiv.org/pdf/1703.06870.pdf Facebook Research
+
+#Mask R-CNN 요약정리
+1.	기본 정리
+A.	COCO suite of challenge 의 3개의 종목에서 우수한 성적을 거둔 model이다. 
+B.	기본적으로 R-CNN과 Image Segmentation에 초점을 두고 있다.
+C.	Faster R-CNN을 개선한 방법이다. 이미지 detection을 잘한다.
+D.	훈련시키기 간단하고, Faster R-CNN에 작은 overhead만 첨가된다.
+E.	Faster R-CNN에 한 가지의 branch만 더 첨가했다. 이것은 mask predict branch라고 한다.
+F.	다른 task들을 일반화 하기 쉽다.
+G.	코드 : https://github.com/facebookresearch/Detectron
+2.	Mask R-CNN의 원리
+A.	Faster R-CNN (class label, bounding-box offset) + object mask
+B.	2개의 스테이지로 구성된다.
+i.	RPN
+ii.	Class and box offset을 예측하는 것과 병행하면서 (parallel) 각각의 RoI를 위해 binary mask를 산출한다. 
+iii.	
+#Mask R-CNN 전체 논문 해석
+R-CNN -> Fast R-CNN -> Faster R-CNN -> Mask R-CNN
+= Instance segmentation을 위한 방법. Fast R-CNN을 개선한 방법이다.
+(Fast R-CNN : R-CNN을 개선한 방법. Ross Girshick의 Rich feature hierarchies for accurate object detection and semantic segmentation의 확장이다.)
+##Abstract
+1.	object instance segmentation에 대해 간단하고 유연하고 일반적인 framework를 제시
+2.	각각의 instance에 대해 높은 quality의 segmentation mask를 생성하면서 효과적으로 object에 있는 이미지를 detect함. 
+3.	Mask R-CNN 이라고 부르는 이 방법은 Faster R-CNN에 object mask를 예측하는 branch를 첨가하고 기존의 bounding box recognition을 위해 존재하는 branch를 동시에 돌린다.
+4.	Mask R-CNN은 train하기 쉬움, 그리고 Faster R-CNN에 대해 오직 작은 overhead만 더함.
+A.	train하기 간단하다 : 넓은 범위의 유연한 구조 설계가 가능하게 한다.
+B.	작은 overhead만 첨가된다 : 빠른 시스템과 빠른 설명이 가능하게 한다.
+5.	Mask R-CNN은 다른 task들을 일반화 하기 쉬움.
+A.	예를 들면, 같은 프레임워크 내에서 우리에게 사람들의 포즈를 추정할 수 있도록 도와줌
+6.	COCO suite of challenge의 3개의 종목(instance segmentation, bounding box object detection, person keypoint detection)에서 우수한 성적을 거뒀음.
+7.	Bell과 whistle 없이, Mask R-CNN은 모든 존재하는 single model들보다 훨씬 더 우수한 성능을 보임.
+8.	https://github.com/facebookresearch/Detectron << 코드
+
+##Introduction 
+1.	목표 : instance segmentation을 위해 비교 가능한 framework를 개발하는 것이다.
+2.	고려한 사항
+A.	Image segmentation -> 모든 object들의 correct detection이 필요하고, 정확하게 각각의 instance들을 분리 해야 하기 때문에 어려움.
+i.	이건 결론적으로 Object detection에서의 전통적인 computer vision task의 요소들을 결합해야 함.
+ii.	Object detection의 목적 : 각각의 object들을 명확히 하고, 각각의 사용하는 bounding box를 localize 하고, semantic segmentation 하는 것이다.
+1.	Semantic segmentation의 목적 : 각각의 pixel을 object instance들을 구별 짓는 것 없이 고정된 카테고리의 집합으로 명확히 하는 것이다. 
+B.	Mask R-CNN이라고 불리는 이 방식은 각각의 Region of Interest(RoI)에 segmentation mask들을 예측하는 branch와 분류 그리고 bounding box regression을 위한 존재하는 branch를 동시에 첨가함으로써 Faster R-CNN을 확장한다. 
+C.	Mask branch는 pixel 단위로 segmentation mask를 예측하면서 각각의 RoI에 적용되는 자그마한 FCN이다.
+D.	원칙적으로 Mask R-CNN은 Faster R-CNN의 본질적인 확장이지만, mask branch를 적절하게 설계하는 것은 좋은 결과를 위해 필수적이다.
+i.	Faster R-CNN은 network input과 output 사이에서 pixel 할당을 위해 디자인되어있지 않다.
+ii.	이는 인스턴스 참석을 위한 de facto 핵심 연산인 RolPool이 feature extraction을 위한 거친 공간 정량화(coarse spatial quantization)을 수행하는 방법에 잘 드러나있다.
+E.	이런 잘못된 할당을 고치기 위해서, 우리는 정확한 공간 위치를 신뢰성 있게 보존할 수 있는 RolAlign, 즉 단순하고, quantization-free layer를 제시했다.
+i.	RoIAlign은 보다 엄격한 localization matrics에서 훌륭한 성과를 거두면서 mask accuracy를 10% -> 50%로 상승시켰다. 
+ii.	마스크와 class 예측을 decouple하는 것이 필수적인 것을 밝혀냄 : class들 간에 competition없이 독립적으로 각각의 class를 위해서 binary mask를 예측. 그리고 카테고리를 예측하기 위해서 network의 RoI classification branch를 사용.
+1.	대조적으로 FCNs는 pixel단위로 multi class categorization을 실행함.
+A.	Multi class categorization이란? Segmentation과 classification을 묶는 것.
+2.	FCNs는 instance segmentation에 낮은 성적을 보여줌.
+F.	절제 실험에서 여러 기본 인스턴스 화를 평가하는데, 이를 통해 robustness를 입증하고 핵심 요인의 효과를 분석
+3.	성능
+A.	GPU에서 프레임당 200ms를 돌릴 수 있음.
+B.	COCO 예제를 training 했을 때 하나의 8 GPU machine으로 1-2일이 걸렸음.
+C.	빠른 훈련과 테스트 속도가 프레임워크의 유연성과 정확성과 함께 instance segmentation에서의 미래 연구에 값어치가 있고 도움이 될 것이라고 생각한다.
+D.	COCO 키 포인트 데이터 집합에 대한 인간 포즈 추정 작업을 통해 프레임워크의 일반성을 보여준다.
+i.	각각의 keypoint를 one-hot binary mask로 봄으로서, 작은 수정사항과 함께 Mask R-CNN은 instance-specific 포즈들을 탐지하는 데 적용될 수 있다.
+
+##Related Work
+###R-CNN – Region-based CNN, 정확한 object detection을 위해 풍부한 feature hierarchies(특징 계층)을 만드는 방법. https://arxiv.org/abs/1311.2524
+1.	Bounding box object detection에 있어 Region-based CNN 접근은 조정 가능한 후보 object 영역의 수에 주의하는 것이고, convolutional network를 각각의 RoI마다 독립적으로 평가하는 것이다.
+2.	R-CNN은 fast speed와 더 나은 정확도를 위해 feature map에 RoI이 관여하는 것을 허가하기 위해서 확장된다.
+3.	Faster R-CNN은 지역 제한 네트워크를 통해 attention mechanism을 학습함으로써 이 스트림을 발전시켰다.
+4.	Faster R-CNN은 많은 follow-up improvement들에게 flexible 하고 robust하다.
+5.	Faster R-CNN은 여러 benchmark에서 현재 주도적인 framework이다.
+
+###Instance Segmentation
+1.	R-CNN의 효과에 따라, 많은 instance segmentation 연구들이 segment proposal에 기반을 두었다. 
+A.	이전의 연구들은 bottom-up segment로 재 분류 되었다.
+B.	DeepMask와 이에 따라오는 연구들은 Fast R-CNN으로 정의되는 segment candidate를 제안하는 것을 배웠다.
+i.	Recognition(인식)을 하기 전에 먼저 segmentation(분리)을 한다. 이런 방법은 느리고 덜 정확하다.
+ii.	이와 같이, Dai et al.은 segment proposal을 예측하는 complex multiple-stage cascade (복잡하고 다양한 연속 stage)를 제시했다. 이는 후에 classification을 한다.
+C.	대신에, 우리의 method는 mask와 class label들의 병행(parallel) 예측에 기반을 두고 있다. 이것은 더 단순하고 더 유연하다.
+i.	최근에 Li et al.은 segment proposal system과 object detection system을 fully convolutional instance segmentation (FCIS)를 위해서 결합시켰다. 
+1.	일반적인 생각 : position sensitive output channel들의 집합을 fully convolutionally하게 예측하자.
+2.	이러한 채널들은 시스템을 빠르게 하면서 동시에 object class, box, mask들을 설명하게 하자.
+3.	그러나 FCIS는 instance들을 overlapping 할 때 발생하는 system적인 error들도 금지하고, 따라서 가짜 edge들을 만들어 낸다.
+4.	이건 instance들을 분리하는 것을 구조적으로 어렵게 만들었다.
+2.	또 다른 solution들은 semantic segmentation의 성공에서 왔다.
+A.	pixel단위의 classification 결과로 시작해서, 이러한 방법들은 같은 카테고리의 pixel들을 다른 instance들로 자르는 시도를 했다. (segmentation-first strategy)
+3.	이러한 방법들과는 다르게, Mask R-CNN은 instance-first strategy를 쓴다.
+
+##Mask R-CNN
+1.	Faster R-CNN은 각각의 후보 object에 2개의 output을 가지고 있다.
+A.	Class label과 bounding box offset이다.
+2.	Faster R-CNN에 1개의 output을 더 추가한다. 
+A.	이는 output이 object mask인 것이다.
+B.	이 새로운 mask의 output은 class와 box output으로부터 떨어져있다.
+C.	이는 좀 더 잘 맞는 object의 공간적인 layout의 추출을 필요로 한다.
+3.	픽셀 단위로 할당하는 것을 포함하면서, Fast/Faster R-CNN에서 main missing piece인 Mask R-CNN의 핵심 element를 소개한다.
+A.	Faster R-CNN: 
+i.	Region Proposal Network (RPN) – candidate object bounding boxes를 제시한다.
+ii.	각각의 후보 box에서 특징 추출 using RoIPool – Fast R-CNN에서 핵심이다.
+iii.	이러한 특징들은 좀 더 빠른 inference를 위해 공유된다.
+B.	Mask R-CNN : 똑같이 2개의 스테이지로 구성된다.
+1.	RPN (Faster R-CNN과 똑같음)
+2.	Class and box offset을 예측하는 것과 병행하면서 (parallel) 각각의 RoI를 위해 binary mask를 산출한다. 
+A.	이는 classification이 원래 mask prediction에 의존하는 것과는 정반대의 시스템이다.
+3.	Bounding box classification과 regression을 병행으로 처리할 때에는 Fast R-CNN 방식을 따른다.)
+4.	Training 하는 동안 각각의 sampled RoI에서 multi task loss를 다음과 같이 정의한다
+A.	L = L(class) + L(box) + L(mask)
+i.	L(class) = the classification loss
+ii.	L(box) = the bounding-box loss
+iii.	L(class) 와 L(box)는 identical하다.
+iv.	Mask branch는 각각의 RoI만큼의 K m^2 dimensional output을 가지고 있다.
+1.	이것은 m * m resolution을 가진 K binary mask로 encode 됨을 의미한다.
+2.	One for each of the K classes.
+v.	우리가 각 픽셀마다 sigmoid 함수를 적용시키기 위해서, L(mask)는 평균적인 binary cross-entropy loss로 정의된다.
+vi.	Ground truth class k와 연관된 RoI를 위해서, L(mask)는 오직 k-th mask로 정의된다. (다른 마스크는 loss에 기여하지 못한다.)
+vii.	L(mask)의 이런 정의는 class들과 경쟁하는 일 없이 network에게 mask를 모든 class를 위해 생성하도록 허락해준다.
+1.	Output mask를 선택하기 위해 사용되는 class label을 예측하기 위해서 전용 classification branch에 의존한다.
+2.	이건 mask와 class prediction을 분리시킨다.
+viii.	이건 FCNs에서 픽셀 별로 multinomial cross-entropy loss와 softmax를 사용하는 semantic segmentation에 적용할 때랑 다른 방식이다. (이런 방식들은 class를 가로지르는 mask를 완성시킨다. )
+1.	Mask R-CNN은 sigmoid와 binary loss를 쓴다 할지라도 class를 가로지르는 mask를 완성시키지 않는다.
+C.	Mask Representation 
+i.	Mask는 input object의 공간적인 layout을 해석한다.
+1.	불가피하게 fully-connected layers(fc)에 의해서 short output vector로 축소되는 Class label 또는 box offset과는 다르게, 마스크의 공간적인 구조를 추출하는 것이 convolution에 의해 제공되는 픽셀 단위의 상호 반응성에 의해 자연스럽게 설명된다.
+2.	Mask 예측을 위해 fc layer를 resort 하는 기존의 방법과는 다르게, mask R-CNN의 fully convolutional representation은 거의 parameter가 필요하지 않고, 실험에서 제시된 것처럼 더 정확하다
+ii.	특히, 우리는 FCN을 사용해서 각각의 RoI로부터 m x m mask를 예측할 수 있다. ( J. Long, E. Shelhamer, and T. Darrell. Fully convolutional networks for semantic segmentation. In CVPR, 2015)
+1.	이건 mask branch에 있는 각각의 layer가 공간적인 layout을 공간 차원을 부족하게 만드는 vector representation으로 바뀌는 일 없이 정확한 m x m object의 공간적인 layout을 유지하는 것을 허용해 준다. 
+2.	이런 픽셀과 픽셀의 행동은 이들 자체가 명확한 픽셀 단위의 공간 상호 응답성을 보존하기 위해 신뢰성 있게 잘 할당된, 작은 feature map인 RoI 특징을 필요로 한다.
+3.	이것은 우리가 mask 예측에서 핵심적인 역할을 하는 RoIalign layer를 개발시키도록 만들었다. 
+iii.	RoIAlign = RoIPool을 개선한 RoIAlign
+1.	RoIPool은 각각의 RoI에서 small feature map을 추출하기 위한 standard operation이었다.
+2.	RoIPool은 처음에 floating number RoI를 피처맵의 개별적인 세분화로 양자화 한다. 이 양자화된 RoI는 그들 스스로가 양자화된 공간적인 bin으로 세분화 된다.
+A.	양자화 = 숫자를 표기하는 bit의 수를 줄이는 것.
+B.	양자화는 예를 들면 연속적인 변수 x가 [x/16]을 계산할 때 수행된다.
+i.	이 때 16은 feature map이고, []는 rounding이다.
+3.	마침내 각각의 bin에 의해 커버된 feature value들은 집합으로 묶여진다. (max- pooling에 의함)
+4.	이러한 양자화는 RoI와 추출된 특징 사이에서 잘못된 정렬을 보여준다.
+5.	이건 자그마한 변화에 robust한 impact classification이 아니다. 그리고 이것은 pixel에 정확한 mask를 예측하는 것에 커다란 부정적인 영향을 끼친다.
+6.	이를 설명하기 위해서, input에서 추출된 특징들을 적절하게 배치하면서 RoIPool의 harsh quantization을 다시 옮기는 RoIAlign layer를 제시한다.
+7.	
