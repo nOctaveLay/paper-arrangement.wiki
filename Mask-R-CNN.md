@@ -3,14 +3,14 @@ Mask R-CNN
 
 <body>
 
-<p Style="Line-height:200%">
+<p Style="Line-height:500%">
 
 https://arxiv.org/pdf/1703.06870.pdf Facebook Research
 
 #Mask R-CNN 요약정리
 1.	기본 정리
- 1.COCO suite of challenge 의 3개의 종목에서 우수한 성적을 거둔 model이다. 
- 1.기본적으로 R-CNN과 Image Segmentation에 초점을 두고 있다.
+    1.COCO suite of challenge 의 3개의 종목에서 우수한 성적을 거둔 model이다. 
+    1.기본적으로 R-CNN과 Image Segmentation에 초점을 두고 있다.
 C.	Faster R-CNN을 개선한 방법이다. 이미지 detection을 잘한다.
 D.	훈련시키기 간단하고, Faster R-CNN에 작은 overhead만 첨가된다.
 E.	Faster R-CNN에 한 가지의 branch만 더 첨가했다. 이것은 mask predict branch라고 한다.
