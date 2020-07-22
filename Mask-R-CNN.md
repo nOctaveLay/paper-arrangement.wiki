@@ -84,12 +84,15 @@ https://arxiv.org/pdf/1703.06870.pdf Facebook Research
 * https://arxiv.org/abs/1311.2524
 
 #### Instance Segmentation
-1.	R-CNN의 효과에 따라, 많은 instance segmentation 연구들이 segment proposal에 기반을 두었다. 
-A.	이전의 연구들은 bottom-up segment로 재 분류 되었다.
-B.	DeepMask와 이에 따라오는 연구들은 Fast R-CNN으로 정의되는 segment candidate를 제안하는 것을 배웠다.
-i.	Recognition(인식)을 하기 전에 먼저 segmentation(분리)을 한다. 이런 방법은 느리고 덜 정확하다.
-ii.	이와 같이, Dai et al.은 segment proposal을 예측하는 complex multiple-stage cascade (복잡하고 다양한 연속 stage)를 제시했다. 이는 후에 classification을 한다.
-C.	대신에, 우리의 method는 mask와 class label들의 병행(parallel) 예측에 기반을 두고 있다. 이것은 더 단순하고 더 유연하다.
+* R-CNN의 효과에 따라, 많은 instance segmentation 연구들이 segment proposal에 기반을 두었다. 
+    * 이전의 연구들은 bottom-up segment로 재 분류 되었다.
+* DeepMask와 이에 연관된 연구 - Fast R-CNN으로 정의되는 segment candidate를 제안
+    * Recognition(인식)을 하기 전에 먼저 segmentation(분리)을 한다. 
+         * 느리고 덜 정확하다.
+    * 이와 같이, Dai et al.은 segment proposal을 예측하는 complex multiple-stage cascade (복잡하고 다양한 연속 stage)를 제시했다. 
+        * 이는 후에 classification을 한다.
+    * 대신에, 우리의 method는 mask와 class label들의 **병행(parallel) 예측**에 기반을 두고 있다. 
+        * 이것은 더 단순하고 더 유연하다.
 i.	최근에 Li et al.은 segment proposal system과 object detection system을 fully convolutional instance segmentation (FCIS)를 위해서 결합시켰다. 
 1.	일반적인 생각 : position sensitive output channel들의 집합을 fully convolutionally하게 예측하자.
 2.	이러한 채널들은 시스템을 빠르게 하면서 동시에 object class, box, mask들을 설명하게 하자.
