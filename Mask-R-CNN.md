@@ -1,8 +1,8 @@
-Mask R-CNN
+# Mask R-CNN
 
 https://arxiv.org/pdf/1703.06870.pdf Facebook Research
 
-# Mask R-CNN 요약정리
+## Mask R-CNN 요약정리
 1. 기본 정리
     1. COCO suite of challenge 의 3개의 종목에서 우수한 성적을 거둔 model이다. 
     1. 기본적으로 R-CNN과 Image Segmentation에 초점을 두고 있다.
@@ -13,11 +13,12 @@ https://arxiv.org/pdf/1703.06870.pdf Facebook Research
     1. 코드 : https://github.com/facebookresearch/Detectron
 
 1. Mask R-CNN의 원리
-A.	Faster R-CNN (class label, bounding-box offset) + object mask
-B.	2개의 스테이지로 구성된다.
-i.	RPN
-ii.	Class and box offset을 예측하는 것과 병행하면서 (parallel) 각각의 RoI를 위해 binary mask를 산출한다. 
-iii.	
+    1. Faster R-CNN (class label, bounding-box offset) + object mask
+    1. 2개의 스테이지로 구성된다.
+         1. RPN
+         1. Class and box offset을 예측하는 것과 병행하면서 (parallel) 각각의 RoI를 위해 binary mask를 산출한다. 
+
+
 #Mask R-CNN 전체 논문 해석
 R-CNN -> Fast R-CNN -> Faster R-CNN -> Mask R-CNN
 = Instance segmentation을 위한 방법. Fast R-CNN을 개선한 방법이다.
