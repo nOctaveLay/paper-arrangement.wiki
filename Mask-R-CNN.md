@@ -1,22 +1,17 @@
 Mask R-CNN
-<html>
-
-<body>
-
-<p Style="Line-height:500%">
 
 https://arxiv.org/pdf/1703.06870.pdf Facebook Research
 
 #Mask R-CNN 요약정리
 1.	기본 정리
-    1.COCO suite of challenge 의 3개의 종목에서 우수한 성적을 거둔 model이다. 
-    1.기본적으로 R-CNN과 Image Segmentation에 초점을 두고 있다.
-C.	Faster R-CNN을 개선한 방법이다. 이미지 detection을 잘한다.
-D.	훈련시키기 간단하고, Faster R-CNN에 작은 overhead만 첨가된다.
-E.	Faster R-CNN에 한 가지의 branch만 더 첨가했다. 이것은 mask predict branch라고 한다.
-F.	다른 task들을 일반화 하기 쉽다.
-G.	코드 : https://github.com/facebookresearch/Detectron
-2.	Mask R-CNN의 원리
+    >COCO suite of challenge 의 3개의 종목에서 우수한 성적을 거둔 model이다. 
+    >기본적으로 R-CNN과 Image Segmentation에 초점을 두고 있다.
+    >Faster R-CNN을 개선한 방법이다. 이미지 detection을 잘한다.
+    >훈련시키기 간단하고, Faster R-CNN에 작은 overhead만 첨가된다.
+    >Faster R-CNN에 한 가지의 branch만 더 첨가했다. 이것은 mask predict branch라고 한다.
+    >다른 task들을 일반화 하기 쉽다.
+    >코드 : https://github.com/facebookresearch/Detectron
+1. Mask R-CNN의 원리
 A.	Faster R-CNN (class label, bounding-box offset) + object mask
 B.	2개의 스테이지로 구성된다.
 i.	RPN
@@ -140,8 +135,3 @@ i.	이 때 16은 feature map이고, []는 rounding이다.
 5.	이건 자그마한 변화에 robust한 impact classification이 아니다. 그리고 이것은 pixel에 정확한 mask를 예측하는 것에 커다란 부정적인 영향을 끼친다.
 6.	이를 설명하기 위해서, input에서 추출된 특징들을 적절하게 배치하면서 RoIPool의 harsh quantization을 다시 옮기는 RoIAlign layer를 제시한다.
 7.	
-
-</p>
-
-</body>
-</html>
