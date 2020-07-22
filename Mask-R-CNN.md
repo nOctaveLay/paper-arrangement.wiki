@@ -21,9 +21,7 @@ https://arxiv.org/pdf/1703.06870.pdf Facebook Research
 
 ## Mask R-CNN 전체 논문 해석
 >R-CNN -> Fast R-CNN -> Faster R-CNN -> Mask R-CNN
->
 >= Instance segmentation을 위한 방법. Fast R-CNN을 개선한 방법이다.
-> 
 >(Fast R-CNN : R-CNN을 개선한 방법. Ross Girshick의 Rich feature hierarchies for accurate object detection and semantic segmentation의 확장이다.)
 
 ### Abstract
