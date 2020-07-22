@@ -100,26 +100,28 @@ https://arxiv.org/pdf/1703.06870.pdf Facebook Research
             * 단점 : FCIS는 instance들을 overlapping 할 때 발생하는 system적인 error들도 금지하고, 따라서 가짜 edge들을 만들어 낸다.
                 * 이건 instance들을 분리하는 것을 구조적으로 어렵게 만들었다.
         * 또 다른 solution들은 semantic segmentation의 성공에서 왔다.
-A.	pixel단위의 classification 결과로 시작해서, 이러한 방법들은 같은 카테고리의 pixel들을 다른 instance들로 자르는 시도를 했다. (segmentation-first strategy)
-3.	이러한 방법들과는 다르게, Mask R-CNN은 instance-first strategy를 쓴다.
+            * pixel단위의 classification 결과로 시작해서, 이러한 방법들은 같은 카테고리의 pixel들을 다른 instance들로 자르는 시도를 했다. (segmentation-first strategy)
+    * 이러한 방법들과는 다르게, Mask R-CNN은 instance-first strategy를 쓴다.
 
 ### Mask R-CNN
-1.	Faster R-CNN은 각각의 후보 object에 2개의 output을 가지고 있다.
-A.	Class label과 bounding box offset이다.
-2.	Faster R-CNN에 1개의 output을 더 추가한다. 
-A.	이는 output이 object mask인 것이다.
-B.	이 새로운 mask의 output은 class와 box output으로부터 떨어져있다.
-C.	이는 좀 더 잘 맞는 object의 공간적인 layout의 추출을 필요로 한다.
-3.	픽셀 단위로 할당하는 것을 포함하면서, Fast/Faster R-CNN에서 main missing piece인 Mask R-CNN의 핵심 element를 소개한다.
-A.	Faster R-CNN: 
-i.	Region Proposal Network (RPN) – candidate object bounding boxes를 제시한다.
-ii.	각각의 후보 box에서 특징 추출 using RoIPool – Fast R-CNN에서 핵심이다.
-iii.	이러한 특징들은 좀 더 빠른 inference를 위해 공유된다.
-B.	Mask R-CNN : 똑같이 2개의 스테이지로 구성된다.
-1.	RPN (Faster R-CNN과 똑같음)
-2.	Class and box offset을 예측하는 것과 병행하면서 (parallel) 각각의 RoI를 위해 binary mask를 산출한다. 
-A.	이는 classification이 원래 mask prediction에 의존하는 것과는 정반대의 시스템이다.
-3.	Bounding box classification과 regression을 병행으로 처리할 때에는 Fast R-CNN 방식을 따른다.)
+* Faster R-CNN은 각각의 후보 object에 2개의 output을 가지고 있다.
+    * Class label과 bounding box offset이다.
+* Faster R-CNN에 1개의 output을 더 추가한다. 
+    * 이는 output이 object mask인 것이다.
+    * 이 새로운 mask의 output은 class와 box output으로부터 떨어져있다.
+    * 이는 좀 더 잘 맞는 object의 공간적인 layout의 추출을 필요로 한다.
+* 픽셀 단위로 할당하는 것을 포함하면서, Fast/Faster R-CNN에서 main missing piece인 Mask R-CNN의 핵심 element를 소개한다.
+    * Faster R-CNN: 
+        * 2개의 스테이지 - RPN and RoIPool
+            * Region Proposal Network (RPN) – candidate object bounding boxes를 제시한다.
+            * 각각의 후보 box에서 특징 추출 using RoIPool – Fast R-CNN에서 핵심이다.
+        * 이러한 특징들은 좀 더 빠른 inference를 위해 공유된다.
+    * Mask R-CNN : 똑같이 2개의 스테이지로 구성된다.
+        * 2개의 스테이지 - RPN and binary mask
+            * RPN (Faster R-CNN과 똑같음)
+            * Class and box offset을 예측하는 것과 병행하면서 (parallel) 각각의 RoI를 위해 binary mask를 산출한다. 
+               * 이는 classification이 원래 mask prediction에 의존하는 것과는 정반대의 시스템이다.
+               * Bounding box classification과 regression을 병행으로 처리할 때에는 Fast R-CNN 방식을 따른다.)
 4.	Training 하는 동안 각각의 sampled RoI에서 multi task loss를 다음과 같이 정의한다
 A.	L = L(class) + L(box) + L(mask)
 i.	L(class) = the classification loss
