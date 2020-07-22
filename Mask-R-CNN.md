@@ -60,13 +60,14 @@ https://arxiv.org/pdf/1703.06870.pdf Facebook Research
                 * 대조적으로 FCNs는 pixel단위로 multi class categorization을 실행함.
                     * Multi class categorization이란? Segmentation과 classification을 묶는 것.
                     * FCNs는 instance segmentation에 낮은 성적을 보여줌.
-F.	절제 실험에서 여러 기본 인스턴스 화를 평가하는데, 이를 통해 robustness를 입증하고 핵심 요인의 효과를 분석
-3.	성능
-A.	GPU에서 프레임당 200ms를 돌릴 수 있음.
-B.	COCO 예제를 training 했을 때 하나의 8 GPU machine으로 1-2일이 걸렸음.
-C.	빠른 훈련과 테스트 속도가 프레임워크의 유연성과 정확성과 함께 instance segmentation에서의 미래 연구에 값어치가 있고 도움이 될 것이라고 생각한다.
-D.	COCO 키 포인트 데이터 집합에 대한 인간 포즈 추정 작업을 통해 프레임워크의 일반성을 보여준다.
-i.	각각의 keypoint를 one-hot binary mask로 봄으로서, 작은 수정사항과 함께 Mask R-CNN은 instance-specific 포즈들을 탐지하는 데 적용될 수 있다.
+        * 절제 실험에서 여러 기본 인스턴스 화를 평가하는데, 이를 통해 robustness를 입증하고 핵심 요인의 효과를 분석
+    
+* 성능
+    * GPU에서 프레임당 200ms를 돌릴 수 있음.
+    * COCO 예제를 training 했을 때 하나의 8 GPU machine으로 1-2일이 걸렸음.
+    * 빠른 훈련과 테스트 속도가 프레임워크의 유연성과 정확성과 함께 instance segmentation에서의 미래 연구에 값어치가 있고 도움이 될 것이라고 생각한다.
+    * COCO 키 포인트 데이터 집합에 대한 인간 포즈 추정 작업을 통해 프레임워크의 일반성을 보여준다.
+        * 각각의 keypoint를 one-hot binary mask로 봄으로서, 작은 수정사항과 함께 Mask R-CNN은 instance-specific 포즈들을 탐지하는 데 적용될 수 있다.
 
 ### Related Work
 #### R-CNN – Region-based CNN, 정확한 object detection을 위해 풍부한 feature hierarchies(특징 계층)을 만드는 방법. https://arxiv.org/abs/1311.2524
