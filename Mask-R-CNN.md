@@ -4,26 +4,27 @@ https://arxiv.org/pdf/1703.06870.pdf Facebook Research
 
 ## Mask R-CNN 요약정리
 ### 기본 정리
-1. COCO suite of challenge 의 3개의 종목에서 우수한 성적을 거둔 model이다. 
-1. 기본적으로 R-CNN과 Image Segmentation에 초점을 두고 있다.
-1. Faster R-CNN을 개선한 방법이다. 이미지 detection을 잘한다.
-1. 훈련시키기 간단하고, Faster R-CNN에 작은 overhead만 첨가된다.
-1. Faster R-CNN에 한 가지의 branch만 더 첨가했다. 이것은 mask predict branch라고 한다.
-1. 다른 task들을 일반화 하기 쉽다.
-1. 코드 : https://github.com/facebookresearch/Detectron
+* COCO suite of challenge 의 3개의 종목에서 우수한 성적을 거둔 model이다. 
+* 기본적으로 R-CNN과 Image Segmentation에 초점을 두고 있다.
+* Faster R-CNN을 개선한 방법이다. 이미지 detection을 잘한다.
+* 훈련시키기 간단하고, Faster R-CNN에 작은 overhead만 첨가된다.
+* Faster R-CNN에 한 가지의 branch만 더 첨가했다. 이것은 mask predict branch라고 한다.
+* 다른 task들을 일반화 하기 쉽다.
+* 코드 : https://github.com/facebookresearch/Detectron
 
 ### Mask R-CNN의 원리
-    1. Faster R-CNN (class label, bounding-box offset) + object mask
-    1. 2개의 스테이지로 구성된다.
-         1. RPN
-         1. Class and box offset을 예측하는 것과 병행하면서 (parallel) 각각의 RoI를 위해 binary mask를 산출한다. 
+* Faster R-CNN (class label, bounding-box offset) + object mask
+* 2개의 스테이지로 구성된다.
+    * RPN
+    * Class and box offset을 예측하는 것과 병행하면서 (parallel) 각각의 RoI를 위해 binary mask를 산출한다. 
 
 
-#Mask R-CNN 전체 논문 해석
+## Mask R-CNN 전체 논문 해석
 R-CNN -> Fast R-CNN -> Faster R-CNN -> Mask R-CNN
 = Instance segmentation을 위한 방법. Fast R-CNN을 개선한 방법이다.
 (Fast R-CNN : R-CNN을 개선한 방법. Ross Girshick의 Rich feature hierarchies for accurate object detection and semantic segmentation의 확장이다.)
-##Abstract
+
+### Abstract
 1.	object instance segmentation에 대해 간단하고 유연하고 일반적인 framework를 제시
 2.	각각의 instance에 대해 높은 quality의 segmentation mask를 생성하면서 효과적으로 object에 있는 이미지를 detect함. 
 3.	Mask R-CNN 이라고 부르는 이 방법은 Faster R-CNN에 object mask를 예측하는 branch를 첨가하고 기존의 bounding box recognition을 위해 존재하는 branch를 동시에 돌린다.
@@ -36,7 +37,7 @@ A.	예를 들면, 같은 프레임워크 내에서 우리에게 사람들의 포
 7.	Bell과 whistle 없이, Mask R-CNN은 모든 존재하는 single model들보다 훨씬 더 우수한 성능을 보임.
 8.	https://github.com/facebookresearch/Detectron << 코드
 
-##Introduction 
+### Introduction 
 1.	목표 : instance segmentation을 위해 비교 가능한 framework를 개발하는 것이다.
 2.	고려한 사항
 A.	Image segmentation -> 모든 object들의 correct detection이 필요하고, 정확하게 각각의 instance들을 분리 해야 하기 때문에 어려움.
@@ -62,15 +63,15 @@ C.	빠른 훈련과 테스트 속도가 프레임워크의 유연성과 정확�
 D.	COCO 키 포인트 데이터 집합에 대한 인간 포즈 추정 작업을 통해 프레임워크의 일반성을 보여준다.
 i.	각각의 keypoint를 one-hot binary mask로 봄으로서, 작은 수정사항과 함께 Mask R-CNN은 instance-specific 포즈들을 탐지하는 데 적용될 수 있다.
 
-##Related Work
-###R-CNN – Region-based CNN, 정확한 object detection을 위해 풍부한 feature hierarchies(특징 계층)을 만드는 방법. https://arxiv.org/abs/1311.2524
+### Related Work
+#### R-CNN – Region-based CNN, 정확한 object detection을 위해 풍부한 feature hierarchies(특징 계층)을 만드는 방법. https://arxiv.org/abs/1311.2524
 1.	Bounding box object detection에 있어 Region-based CNN 접근은 조정 가능한 후보 object 영역의 수에 주의하는 것이고, convolutional network를 각각의 RoI마다 독립적으로 평가하는 것이다.
 2.	R-CNN은 fast speed와 더 나은 정확도를 위해 feature map에 RoI이 관여하는 것을 허가하기 위해서 확장된다.
 3.	Faster R-CNN은 지역 제한 네트워크를 통해 attention mechanism을 학습함으로써 이 스트림을 발전시켰다.
 4.	Faster R-CNN은 많은 follow-up improvement들에게 flexible 하고 robust하다.
 5.	Faster R-CNN은 여러 benchmark에서 현재 주도적인 framework이다.
 
-###Instance Segmentation
+#### Instance Segmentation
 1.	R-CNN의 효과에 따라, 많은 instance segmentation 연구들이 segment proposal에 기반을 두었다. 
 A.	이전의 연구들은 bottom-up segment로 재 분류 되었다.
 B.	DeepMask와 이에 따라오는 연구들은 Fast R-CNN으로 정의되는 segment candidate를 제안하는 것을 배웠다.
@@ -86,7 +87,7 @@ i.	최근에 Li et al.은 segment proposal system과 object detection system을 
 A.	pixel단위의 classification 결과로 시작해서, 이러한 방법들은 같은 카테고리의 pixel들을 다른 instance들로 자르는 시도를 했다. (segmentation-first strategy)
 3.	이러한 방법들과는 다르게, Mask R-CNN은 instance-first strategy를 쓴다.
 
-##Mask R-CNN
+### Mask R-CNN
 1.	Faster R-CNN은 각각의 후보 object에 2개의 output을 가지고 있다.
 A.	Class label과 bounding box offset이다.
 2.	Faster R-CNN에 1개의 output을 더 추가한다. 
