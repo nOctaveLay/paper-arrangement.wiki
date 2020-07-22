@@ -25,25 +25,25 @@ R-CNN -> Fast R-CNN -> Faster R-CNN -> Mask R-CNN
 (Fast R-CNN : R-CNN을 개선한 방법. Ross Girshick의 Rich feature hierarchies for accurate object detection and semantic segmentation의 확장이다.)
 
 ### Abstract
-1.	object instance segmentation에 대해 간단하고 유연하고 일반적인 framework를 제시
-2.	각각의 instance에 대해 높은 quality의 segmentation mask를 생성하면서 효과적으로 object에 있는 이미지를 detect함. 
-3.	Mask R-CNN 이라고 부르는 이 방법은 Faster R-CNN에 object mask를 예측하는 branch를 첨가하고 기존의 bounding box recognition을 위해 존재하는 branch를 동시에 돌린다.
-4.	Mask R-CNN은 train하기 쉬움, 그리고 Faster R-CNN에 대해 오직 작은 overhead만 더함.
-A.	train하기 간단하다 : 넓은 범위의 유연한 구조 설계가 가능하게 한다.
-B.	작은 overhead만 첨가된다 : 빠른 시스템과 빠른 설명이 가능하게 한다.
-5.	Mask R-CNN은 다른 task들을 일반화 하기 쉬움.
-A.	예를 들면, 같은 프레임워크 내에서 우리에게 사람들의 포즈를 추정할 수 있도록 도와줌
-6.	COCO suite of challenge의 3개의 종목(instance segmentation, bounding box object detection, person keypoint detection)에서 우수한 성적을 거뒀음.
-7.	Bell과 whistle 없이, Mask R-CNN은 모든 존재하는 single model들보다 훨씬 더 우수한 성능을 보임.
-8.	https://github.com/facebookresearch/Detectron << 코드
+* object instance segmentation에 대해 간단하고 유연하고 일반적인 framework를 제시
+* 각각의 instance에 대해 높은 quality의 segmentation mask를 생성하면서 효과적으로 object에 있는 이미지를 detect함. 
+* Mask R-CNN 이라고 부르는 이 방법은 Faster R-CNN에 object mask를 예측하는 branch를 첨가하고 기존의 bounding box recognition을 위해 존재하는 branch를 동시에 돌린다.
+* Mask R-CNN은 train하기 쉬움, 그리고 Faster R-CNN에 대해 오직 작은 overhead만 더함.
+    * train하기 간단하다 : 넓은 범위의 유연한 구조 설계가 가능하게 한다.
+    * 작은 overhead만 첨가된다 : 빠른 시스템과 빠른 설명이 가능하게 한다.
+* Mask R-CNN은 다른 task들을 일반화 하기 쉬움.
+    * 예를 들면, 같은 프레임워크 내에서 우리에게 사람들의 포즈를 추정할 수 있도록 도와줌
+* COCO suite of challenge의 3개의 종목(instance segmentation, bounding box object detection, person keypoint detection)에서 우수한 성적을 거뒀음.
+* Bell과 whistle 없이, Mask R-CNN은 모든 존재하는 single model들보다 훨씬 더 우수한 성능을 보임.
+* https://github.com/facebookresearch/Detectron << 코드
 
 ### Introduction 
-1.	목표 : instance segmentation을 위해 비교 가능한 framework를 개발하는 것이다.
-2.	고려한 사항
-A.	Image segmentation -> 모든 object들의 correct detection이 필요하고, 정확하게 각각의 instance들을 분리 해야 하기 때문에 어려움.
-i.	이건 결론적으로 Object detection에서의 전통적인 computer vision task의 요소들을 결합해야 함.
-ii.	Object detection의 목적 : 각각의 object들을 명확히 하고, 각각의 사용하는 bounding box를 localize 하고, semantic segmentation 하는 것이다.
-1.	Semantic segmentation의 목적 : 각각의 pixel을 object instance들을 구별 짓는 것 없이 고정된 카테고리의 집합으로 명확히 하는 것이다. 
+* 목표 : instance segmentation을 위해 비교 가능한 framework를 개발하는 것이다.
+* 고려한 사항
+    * Image segmentation -> 모든 object들의 correct detection이 필요하고, 정확하게 각각의 instance들을 분리 해야 하기 때문에 어려움.
+        * 이건 결론적으로 Object detection에서의 전통적인 computer vision task의 요소들을 결합해야 함.
+        * Object detection의 목적 : 각각의 object들을 명확히 하고, 각각의 사용하는 bounding box를 localize 하고, semantic segmentation 하는 것이다.
+    * Semantic segmentation의 목적 : 각각의 pixel을 object instance들을 구별 짓는 것 없이 고정된 카테고리의 집합으로 명확히 하는 것이다. 
 B.	Mask R-CNN이라고 불리는 이 방식은 각각의 Region of Interest(RoI)에 segmentation mask들을 예측하는 branch와 분류 그리고 bounding box regression을 위한 존재하는 branch를 동시에 첨가함으로써 Faster R-CNN을 확장한다. 
 C.	Mask branch는 pixel 단위로 segmentation mask를 예측하면서 각각의 RoI에 적용되는 자그마한 FCN이다.
 D.	원칙적으로 Mask R-CNN은 Faster R-CNN의 본질적인 확장이지만, mask branch를 적절하게 설계하는 것은 좋은 결과를 위해 필수적이다.
