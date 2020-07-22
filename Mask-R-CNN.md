@@ -1,4 +1,9 @@
 Mask R-CNN
+<html>
+
+<body>
+
+<p Style="Line-height:200%">
 
 https://arxiv.org/pdf/1703.06870.pdf Facebook Research
 
@@ -135,3 +140,8 @@ i.	이 때 16은 feature map이고, []는 rounding이다.
 5.	이건 자그마한 변화에 robust한 impact classification이 아니다. 그리고 이것은 pixel에 정확한 mask를 예측하는 것에 커다란 부정적인 영향을 끼친다.
 6.	이를 설명하기 위해서, input에서 추출된 특징들을 적절하게 배치하면서 RoIPool의 harsh quantization을 다시 옮기는 RoIAlign layer를 제시한다.
 7.	
+
+</p>
+
+</body>
+</html>
