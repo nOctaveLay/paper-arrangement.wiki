@@ -57,9 +57,9 @@ https://arxiv.org/pdf/1703.06870.pdf Facebook Research
         * RolAlign - 픽셀 대 픽셀 정렬을 고려하기 위해서, 정확한 공간 위치를 신뢰성 있게 보존할 수 있는, 즉 단순하고, quantization-free layer(양자화에 자유로운 layer)를 제시했다.
             * RoIAlign은 보다 엄격한 localization matrics에서 훌륭한 성과를 거두면서 mask accuracy를 10% -> 50%로 상승시켰다. 
             * 마스크와 class 예측을 decouple하는 것이 필수적인 것을 밝혀냄 : class들 간에 competition없이 독립적으로 각각의 class를 위해서 binary mask를 예측. 그리고 카테고리를 예측하기 위해서 network의 RoI classification branch를 사용.
-1.	대조적으로 FCNs는 pixel단위로 multi class categorization을 실행함.
-A.	Multi class categorization이란? Segmentation과 classification을 묶는 것.
-2.	FCNs는 instance segmentation에 낮은 성적을 보여줌.
+                * 대조적으로 FCNs는 pixel단위로 multi class categorization을 실행함.
+                    * Multi class categorization이란? Segmentation과 classification을 묶는 것.
+                    * FCNs는 instance segmentation에 낮은 성적을 보여줌.
 F.	절제 실험에서 여러 기본 인스턴스 화를 평가하는데, 이를 통해 robustness를 입증하고 핵심 요인의 효과를 분석
 3.	성능
 A.	GPU에서 프레임당 200ms를 돌릴 수 있음.
