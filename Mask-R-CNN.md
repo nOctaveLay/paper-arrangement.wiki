@@ -43,15 +43,20 @@ R-CNN -> Fast R-CNN -> Faster R-CNN -> Mask R-CNN
     * Image segmentation -> 모든 object들의 correct detection이 필요하고, 정확하게 각각의 instance들을 분리 해야 하기 때문에 어려움.
         * 이건 결론적으로 Object detection에서의 전통적인 computer vision task의 요소들을 결합해야 함.
         * Object detection의 목적 : 각각의 object들을 명확히 하고, 각각의 사용하는 bounding box를 localize 하고, semantic segmentation 하는 것이다.
-    * Semantic segmentation의 목적 : 각각의 pixel을 object instance들을 구별 짓는 것 없이 고정된 카테고리의 집합으로 명확히 하는 것이다. 
-B.	Mask R-CNN이라고 불리는 이 방식은 각각의 Region of Interest(RoI)에 segmentation mask들을 예측하는 branch와 분류 그리고 bounding box regression을 위한 존재하는 branch를 동시에 첨가함으로써 Faster R-CNN을 확장한다. 
-C.	Mask branch는 pixel 단위로 segmentation mask를 예측하면서 각각의 RoI에 적용되는 자그마한 FCN이다.
-D.	원칙적으로 Mask R-CNN은 Faster R-CNN의 본질적인 확장이지만, mask branch를 적절하게 설계하는 것은 좋은 결과를 위해 필수적이다.
-i.	Faster R-CNN은 network input과 output 사이에서 pixel 할당을 위해 디자인되어있지 않다.
-ii.	이는 인스턴스 참석을 위한 de facto 핵심 연산인 RolPool이 feature extraction을 위한 거친 공간 정량화(coarse spatial quantization)을 수행하는 방법에 잘 드러나있다.
-E.	이런 잘못된 할당을 고치기 위해서, 우리는 정확한 공간 위치를 신뢰성 있게 보존할 수 있는 RolAlign, 즉 단순하고, quantization-free layer를 제시했다.
-i.	RoIAlign은 보다 엄격한 localization matrics에서 훌륭한 성과를 거두면서 mask accuracy를 10% -> 50%로 상승시켰다. 
-ii.	마스크와 class 예측을 decouple하는 것이 필수적인 것을 밝혀냄 : class들 간에 competition없이 독립적으로 각각의 class를 위해서 binary mask를 예측. 그리고 카테고리를 예측하기 위해서 network의 RoI classification branch를 사용.
+            * Semantic segmentation의 목적 : 각각의 pixel을 object instance들을 구별 짓는 것 없이 고정된 카테고리의 집합으로 명확히 하는 것이다. 
+    * existing branch (Faster R-CNN) + **predict branch** 
+        * predict branch : 각각의 Region of Interest(RoI)의 segmentation mask들을 예측하는 branch
+        * classification 그리고 bounding box regression을 위한 branch 
+        * existing branch와 predict branch를 동시에 첨가함으로서 Faster R-CNN 확장
+    * Mask branch
+        * Mask branch - pixel 단위로 segmentation mask를 예측하면서 각각의 RoI에 적용되는 자그마한 FCN(Fully convolution network)이다.
+        * mask branch를 적절하게 설계하는 것은 좋은 결과를 위해 필수적이다.
+    * RolAlign
+        * Faster R-CNN은 network input과 output 사이에서 픽셀 대 픽셀 정렬을 위해 디자인되어있지 않다.
+            * 이는 인스턴스 참석을 위한 de facto 핵심 연산인 RolPool이 feature extraction을 위한 거친 공간 정량화(coarse spatial quantization)을 수행하는 방법에 잘 드러나있다.
+        * RolAlign - 픽셀 대 픽셀 정렬을 고려하기 위해서, 정확한 공간 위치를 신뢰성 있게 보존할 수 있는, 즉 단순하고, quantization-free layer(양자화에 자유로운 layer)를 제시했다.
+            * RoIAlign은 보다 엄격한 localization matrics에서 훌륭한 성과를 거두면서 mask accuracy를 10% -> 50%로 상승시켰다. 
+            * 마스크와 class 예측을 decouple하는 것이 필수적인 것을 밝혀냄 : class들 간에 competition없이 독립적으로 각각의 class를 위해서 binary mask를 예측. 그리고 카테고리를 예측하기 위해서 network의 RoI classification branch를 사용.
 1.	대조적으로 FCNs는 pixel단위로 multi class categorization을 실행함.
 A.	Multi class categorization이란? Segmentation과 classification을 묶는 것.
 2.	FCNs는 instance segmentation에 낮은 성적을 보여줌.
