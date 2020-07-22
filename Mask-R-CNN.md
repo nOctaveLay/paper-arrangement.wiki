@@ -71,12 +71,17 @@ https://arxiv.org/pdf/1703.06870.pdf Facebook Research
 
 ### Related Work
 #### R-CNN – Region-based CNN, 정확한 object detection을 위해 풍부한 feature hierarchies(특징 계층)을 만드는 방법. 
-* Bounding box object detection에 있어 Region-based CNN 접근은 조정 가능한 후보 object 영역의 수에 주의하는 것이고, convolutional network를 각각의 RoI마다 독립적으로 평가하는 것이다.
-* R-CNN은 fast speed와 더 나은 정확도를 위해 feature map에 RoI이 관여하는 것을 허가하기 위해서 확장된다.
-* Faster R-CNN은 지역 제한 네트워크를 통해 attention mechanism을 학습함으로써 이 스트림을 발전시켰다.
-* Faster R-CNN은 많은 follow-up improvement들에게 flexible 하고 robust하다.
-* Faster R-CNN은 여러 benchmark에서 현재 주도적인 framework이다.
-https://arxiv.org/abs/1311.2524
+* Bounding box object detection에 대한 Region-based CNN 접근
+    * 조정 가능한 candidate object 영역의 수를 고려
+    * convolutional network를 각각의 RoI마다 독립적으로 평가
+* R-CNN 확장 
+   * fast speed와 더 나은 정확도를 위함
+   * feature map에 RoI가 관여하는 것을 허가
+* Faster R-CNN
+    * 지역 제한 네트워크를 통해 attention mechanism을 학습함으로써 이 스트림을 발전시켰다.
+    * 많은 follow-up improvement들에게 flexible 하고 robust하다.
+    * 여러 benchmark에서 주도적인 framework이다.
+* https://arxiv.org/abs/1311.2524
 
 #### Instance Segmentation
 1.	R-CNN의 효과에 따라, 많은 instance segmentation 연구들이 segment proposal에 기반을 두었다. 
