@@ -98,7 +98,7 @@ https://arxiv.org/pdf/1703.06870.pdf Facebook Research
             * 일반적인 생각 : position sensitive output channel들의 집합을 fully convolutionally하게 예측하자.
             * 장점 : 이러한 채널들은 시스템을 빠르게 하면서 동시에 object class, box, mask들을 알아낸다.
             * 단점 : FCIS는 instance들을 overlapping 할 때 발생하는 system적인 error들도 금지하고, 따라서 가짜 edge들을 만들어 낸다.
-                  * 이건 instance들을 분리하는 것을 구조적으로 어렵게 만들었다.
+                * 이건 instance들을 분리하는 것을 구조적으로 어렵게 만들었다.
         * 또 다른 solution들은 semantic segmentation의 성공에서 왔다.
 A.	pixel단위의 classification 결과로 시작해서, 이러한 방법들은 같은 카테고리의 pixel들을 다른 instance들로 자르는 시도를 했다. (segmentation-first strategy)
 3.	이러한 방법들과는 다르게, Mask R-CNN은 instance-first strategy를 쓴다.
