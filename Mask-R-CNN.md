@@ -115,12 +115,12 @@ https://arxiv.org/pdf/1703.06870.pdf Facebook Research
     * 이 새로운 mask의 output은 class와 box output으로부터 떨어져있다.
     * 이는 좀 더 잘 맞는 object의 공간적인 layout의 추출을 필요로 한다.
 * 픽셀 단위로 할당하는 것을 포함하면서, Fast/Faster R-CNN에서 main missing piece인 Mask R-CNN의 핵심 element를 소개한다.
-    * Faster R-CNN: 
+    #### Faster R-CNN: 
         * 2개의 스테이지 - RPN and RoIPool
             * Region Proposal Network (RPN) – candidate object bounding boxes를 제시한다.
             * 각각의 후보 box에서 특징 추출 using RoIPool – Fast R-CNN에서 핵심이다.
         * 이러한 특징들은 좀 더 빠른 inference를 위해 공유된다.
-    * Mask R-CNN : 똑같이 2개의 스테이지로 구성된다.
+    #### Mask R-CNN : 똑같이 2개의 스테이지로 구성된다.
         * 2개의 스테이지 - RPN and binary mask
             * RPN (Faster R-CNN과 똑같음)
             * Class and box offset을 예측하는 것과 병행하면서 (parallel) 각각의 RoI를 위해 binary mask를 산출한다. 
@@ -165,11 +165,12 @@ https://arxiv.org/pdf/1703.06870.pdf Facebook Research
                * 4개의 규격화된 샘플로 된 location에서 input feature들의 정확한 value를 계산하기 위해 Bilinear interpolation을 쓴다. 그리고 결과를 모은다.  
                * 결과는 정확한 sampling location이나 얼마나 많은 point들이 sample지에 대해 민감하지 않다.
                * 4.2에서 보여주듯, RoIAlign은 많은 향상을 이룩했다. 
-           * RoIWarp와의 비교
-i.	RoIWarp는 alignment issue를 간과했다.
-ii.	RoIPool처럼 RoI를 양자화함으로서 실행시켰다.
-iii.	비록 RoIWarp가 bilinear resampling이 적용됬다 할지라도, 이것은 실험에서 보인 것처럼 RoIPool과 동일하게 실행된다.
-iv.	이것은 배치에 중요한 역할을 설명한다.
+           * RoIWarp와의 비교 -> 이는 **배치의 중요성**을 보여준다.
+               * RoIWarp는 잘못된 배치로 인해 정보가 소실되는 것을 간과했다.
+               * RoIPool처럼 RoI를 양자화함으로서 실행시켰다.
+               * RoIWarp는 bilinear resampling이 적용됬다. 
+               * 하지만 RoI를 양자화 시킨 후 실행시켰기 때문에, RoIPool과 동등하게 작동했다.
+          
 iv.	Network Architecture
 1.	이거에 대한 접근을 듣기 전에, Mask R-CNN을 다양한 구조에서 인스턴스화 시킬 필요가 있다.
 2.	명백하게, 1. The convolutional backbone architecture와 network head를 분리시켰다.
