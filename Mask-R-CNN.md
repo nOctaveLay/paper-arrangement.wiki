@@ -6,6 +6,7 @@ https://arxiv.org/pdf/1703.06870.pdf Facebook Research
 
 ## Mask R-CNN 요약정리
 ### 기본 정리
+
 * COCO suite of challenge 의 3개의 종목에서 우수한 성적을 거둔 model이다.
  
 * 기본적으로 R-CNN과 Image Segmentation에 초점을 두고 있다.
