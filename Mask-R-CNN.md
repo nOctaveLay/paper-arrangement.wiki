@@ -153,11 +153,67 @@ https://arxiv.org/pdf/1703.06870.pdf Facebook Research
             * RoIPool은 각각의 RoI에서 small feature map을 추출하기 위한 standard operation이었다.
                  * RoIPool은 처음에 floating number RoI를 피처맵의 개별적인 세분화로 양자화 한다. 이 양자화된 RoI는 그들 스스로가 양자화된 공간적인 bin으로 세분화 된다.
                       * 양자화 = 숫자를 표기하는 bit의 수를 줄이는 것.
-B.	양자화는 예를 들면 연속적인 변수 x가 [x/16]을 계산할 때 수행된다.
-i.	이 때 16은 feature map이고, []는 rounding이다.
-3.	마침내 각각의 bin에 의해 커버된 feature value들은 집합으로 묶여진다. (max- pooling에 의함)
+                      * 양자화는 예를 들면 연속적인 변수 x가 [x/16]을 계산할 때 수행된다.
+                      * 이 때 16은 feature map이고, []는 rounding이다.
+                 * 마침내 각각의 bin에 의해 커버된 feature value들은 집합으로 묶여진다. (max- pooling에 의함)
 4.	이러한 양자화는 RoI와 추출된 특징 사이에서 잘못된 정렬을 보여준다.
 5.	이건 자그마한 변화에 robust한 impact classification이 아니다. 그리고 이것은 pixel에 정확한 mask를 예측하는 것에 커다란 부정적인 영향을 끼친다.
 6.	이를 설명하기 위해서, input에서 추출된 특징들을 적절하게 배치하면서 RoIPool의 harsh quantization을 다시 옮기는 RoIAlign layer를 제시한다.
-7.	
+7.	7.	제안된 변화는 단순하다 : 우리는 RoI 경계나 bins의 어떤 양자화라도 피한다. (예를 들어, [x/16]보다는 x/16을 쓴다.) 
+A.	4개의 규격화된 샘플로 된 location에서 input feature들의 정확한 value를 계산하기 위해 Bilinear interpolation을 쓴다. 그리고 결과를 모은다.  
+B.	결과는 정확한 sampling location이나 얼마나 많은 point들이 sample지에 대해 민감하지 않다.
+C.	4.2에서 보여주듯, RoIAlign은 많은 향상을 이룩했다. 
+D.	RoIWarp와의 비교
+i.	RoIWarp는 alignment issue를 간과했다.
+ii.	RoIPool처럼 RoI를 양자화함으로서 실행시켰다.
+iii.	비록 RoIWarp가 bilinear resampling이 적용됬다 할지라도, 이것은 실험에서 보인 것처럼 RoIPool과 동일하게 실행된다.
+iv.	이것은 배치에 중요한 역할을 설명한다.
+iv.	Network Architecture
+1.	이거에 대한 접근을 듣기 전에, Mask R-CNN을 다양한 구조에서 인스턴스화 시킬 필요가 있다.
+2.	명백하게, 1. The convolutional backbone architecture와 network head를 분리시켰다.
+A.	1. Convolutional backbone architecture는 전체적인 이미지의 특징 추출에 사용된다.
+i.	Backbone architecture는 network depth feature를 사용하는 것으로 정의한다.
+ii.	Depth 50 또는 101 layer를 갖고 있는 ResNet과 ResNeXt 네트워크를 평가한다.
+1.	ResNet을 가지고 있는 Faster R-CNN의 기본적인 구현은 4개의 stage로 되어있는 최종적인 convolutional layer로부터 특징을 추출한다. (이를 C4라고 부른다.)
+2.	ResNet-50을 가지고 있는 backbone은 ResNet-50-C4라고 불린다. 이는 일반적으로 ResNet에 사용된다.
+iii.	Lin et al.에 의해 주장된 훨씬 더 효율적인 backbone : Feature Pyramid Network(FPN)이라고 불린다. 
+1.	FPN은 lateral connection으로 single scale input으로부터 network feature pyramid를 짓기 위해 top-down architecture를 사용한다.
+2.	FPN backbone을 가지고 있는 Faster R-CNN은 그들의 크기에 따라서 다른 레벨의 feature pyramid에서 RoI 특징들을 추출한다. 그러나 이것은 달리 말하자면 일반적인 ResNet과 유사한 접근을 가진다.
+3.	특징 추출에 있어서 Mask R-CNN에 ResNet-FPN backbone을 사용하는 것은 정확도와 speed에 있어서 훌륭한 결과물을 산출했다. 
+B.	2. Network head는 bounding box recognition과 각 RoI에 독립적으로 적용되는 mask prediction에 사용된다. 
+i.	Network head에서 우리는 우리가 추가했던 fully convolutional mask prediction branch에 과거의 일들 안에서 제시되었던 구조를 면밀히 따른다.
+ii.	더 정확히, 우리는 ResNet과 FPN 논문에서 온 Faster R-CNN box head를 확장한다.
+ 
+iii.	ResNet-C4 backbone은 ResNet의 compute-intensive한 5개의 stage를 포함한다.
+iv.	FPN에서, backbone은 이미 res5를 포함하고 있다. 그리고 더 적은 filter를 사용하는 더 효율적인 head를 위해 허용한다.
+3.	Mask branch는 직관적인 구조를 가지고 있다.
+A.	더 복잡한 디자인은 성능을 향상시킬 수도 있겠지만 우리의 관심사는 아니다.
+
+## Implementation Details
+1.	Hyper-parameters를 Fast/Faster R-CNN work로 설정했다.
+A.	이렇게 결정할지라도, instance segmentation system은 robust함을 알아냈다.
+B.	훈련
+i.	Fast R-CNN에 있을 때에는 RoI가 positive라고 생각됨 (만약 RoI가 적어도 0.5의 ground-truth box를 가지고 있는 IoU를 가지고 있다면) 그렇지 않다면 negative로 간주
+1.	L(mask)는 positive RoI를 가짐
+2.	Mask target은 RoI와 RoI와 연관된 ground-truth mask의 교차지점이다.
+ii.	Image-centric training을 적용시킴
+1.	800 픽셀로 이미지가 resize 될 수 있음
+2.	각각의 mini batch는 GPU당 이미지 2개로 잡음
+3.	이미지는 positive : negative = 1:3인 N sampled RoI를 가지고 있음
+4.	N은 64이거나 (C4 backbone에 의함) 512이다. (FPN에 의함)
+5.	이 논문에서는 160k개의 iteration을 위해 8개의 GPU를 이용 (그러므로 mini batch size가 16) 학습률은 0.02로 120K번의 iteration에서 10개가 감소했다.
+6.	0.0001의 weight decay를 사용했고, 0.9의 모멘텀을 사용했다.
+7.	ResNeXt에서, GPU당 1개의 이미지를 사용했고, 같은 수의 iteration을 사용했으며, starting learning rate는 0.01이었다.
+8.	RPN anchor는 5 scale과 3 aspect ratio로 늘렸다. 
+9.	편안한 제거를 위해서, RPN은 각각 훈련된다. 그리고 Mask R-NN과 같은 특징을 공유하지도 않는다. 명시되지 않는다면
+10.	RPN과 Mask R-CNN은 같은 backbone을 가지고 있다. 그래서 그들은 공유 가능하다.
+2.	Inference (추론)
+A.	Test 때 C4 backbone에서 제시된 숫자는 300이었다. 그리고 FPN에서 제시된 숫자는 1000이었다.
+B.	이러한 제안들에 우리는 Non maximum suppression으로 따라와지는 box prediction branch를 넣었다.
+C.	이 mask branch는 가장 높은 스코어를 매긴 100개의 detection box에 적용되었다.
+D.	이게 훈련에 사용된 parallel computation과는 다른 길일지라도, 이것은 간섭의 스피드를 증가시키고, 정확도를 향상시킨다. (적은, 더 정확한 RoI들의 사용에 의해)
+E.	Mask branch는 RoI마다 K마스크를 예측할 수 있다. 그러나 여기선 k번째 마스크를 사용했다. (k는 classification branch에 의해 예측되는 class이다.)
+F.	M x m floating number mask output은 다음에 RoI 사이즈로 리사이즈 된다. 그리고 0.5 threshold로 이분화된다.
+3.	우리가 위에 있는 100개의 detection box의 마스크를 계산할 때, Mask R-CNN은 Faster R-NN보다 작은 오버헤드만 더한다는 것을 명심해라
+
 
