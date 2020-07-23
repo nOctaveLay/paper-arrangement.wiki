@@ -161,11 +161,11 @@ https://arxiv.org/pdf/1703.06870.pdf Facebook Research
                  * 이건 자그마한 변화에 robust한 impact classification이 아니다. 
                  * 이것은 pixel에 정확한 mask를 예측하는 것에 커다란 부정적인 영향을 끼친다.
                  * 이를 설명하기 위해서, input에서 추출된 특징들을 적절하게 배치하면서 RoIPool의 harsh quantization을 다시 옮기는 RoIAlign layer를 제시한다.
-           * 제안된 변화는 단순하다 : 우리는 RoI 경계나 bins의 어떤 양자화라도 피한다. (예를 들어, [x/16]보다는 x/16을 쓴다.) 
-A.	4개의 규격화된 샘플로 된 location에서 input feature들의 정확한 value를 계산하기 위해 Bilinear interpolation을 쓴다. 그리고 결과를 모은다.  
-B.	결과는 정확한 sampling location이나 얼마나 많은 point들이 sample지에 대해 민감하지 않다.
-C.	4.2에서 보여주듯, RoIAlign은 많은 향상을 이룩했다. 
-D.	RoIWarp와의 비교
+           * 제안된 변화는 단순하다 : 우리는 RoI 경계나 bins에 대해 어떠한 양자화도 하지 않는다. (예를 들어, [x/16]보다는 x/16을 쓴다.) 
+               * 4개의 규격화된 샘플로 된 location에서 input feature들의 정확한 value를 계산하기 위해 Bilinear interpolation을 쓴다. 그리고 결과를 모은다.  
+               * 결과는 정확한 sampling location이나 얼마나 많은 point들이 sample지에 대해 민감하지 않다.
+               * 4.2에서 보여주듯, RoIAlign은 많은 향상을 이룩했다. 
+           * RoIWarp와의 비교
 i.	RoIWarp는 alignment issue를 간과했다.
 ii.	RoIPool처럼 RoI를 양자화함으로서 실행시켰다.
 iii.	비록 RoIWarp가 bilinear resampling이 적용됬다 할지라도, 이것은 실험에서 보인 것처럼 RoIPool과 동일하게 실행된다.
