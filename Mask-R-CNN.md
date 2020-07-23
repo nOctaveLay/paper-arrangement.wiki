@@ -139,14 +139,14 @@ https://arxiv.org/pdf/1703.06870.pdf Facebook Research
             * 이건 mask와 class prediction을 분리시킨다.
         * 이건 FCNs에서 픽셀 별로 multinomial cross-entropy loss와 softmax를 사용하는 semantic segmentation에 적용할 때랑 다른 방식이다. (이런 방식들은 class를 가로지르는 mask를 완성시킨다. )
             * Mask R-CNN은 sigmoid와 binary loss를 쓴다 할지라도 class를 가로지르는 mask를 완성시키지 않는다.
-        * Mask Representation 
-            * Mask는 input object의 공간적인 layout을 해석한다.
-1.	불가피하게 fully-connected layers(fc)에 의해서 short output vector로 축소되는 Class label 또는 box offset과는 다르게, 마스크의 공간적인 구조를 추출하는 것이 convolution에 의해 제공되는 픽셀 단위의 상호 반응성에 의해 자연스럽게 설명된다.
-2.	Mask 예측을 위해 fc layer를 resort 하는 기존의 방법과는 다르게, mask R-CNN의 fully convolutional representation은 거의 parameter가 필요하지 않고, 실험에서 제시된 것처럼 더 정확하다
-ii.	특히, 우리는 FCN을 사용해서 각각의 RoI로부터 m x m mask를 예측할 수 있다. ( J. Long, E. Shelhamer, and T. Darrell. Fully convolutional networks for semantic segmentation. In CVPR, 2015)
-1.	이건 mask branch에 있는 각각의 layer가 공간적인 layout을 공간 차원을 부족하게 만드는 vector representation으로 바뀌는 일 없이 정확한 m x m object의 공간적인 layout을 유지하는 것을 허용해 준다. 
-2.	이런 픽셀과 픽셀의 행동은 이들 자체가 명확한 픽셀 단위의 공간 상호 응답성을 보존하기 위해 신뢰성 있게 잘 할당된, 작은 feature map인 RoI 특징을 필요로 한다.
-3.	이것은 우리가 mask 예측에서 핵심적인 역할을 하는 RoIalign layer를 개발시키도록 만들었다. 
+* Mask Representation 
+    * Mask는 input object의 공간적인 layout을 해석한다.
+        * 불가피하게 fully-connected layers(fc)에 의해서 short output vector로 축소되는 Class label 또는 box offset과는 다르게, 마스크의 공간적인 구조를 추출하는 것이 convolution에 의해 제공되는 픽셀 단위의 상호 반응성에 의해 자연스럽게 설명된다.
+        * Mask 예측을 위해 fc layer를 resort 하는 기존의 방법과는 다르게, mask R-CNN의 fully convolutional representation은 거의 parameter가 필요하지 않고, 실험에서 제시된 것처럼 더 정확하다
+    * 특히, 우리는 FCN을 사용해서 각각의 RoI로부터 m x m mask를 예측할 수 있다. ( J. Long, E. Shelhamer, and T. Darrell. Fully convolutional networks for semantic segmentation. In CVPR, 2015)
+        * 이건 mask branch에 있는 각각의 layer가 공간적인 layout을 공간 차원을 부족하게 만드는 vector representation으로 바뀌는 일 없이 정확한 m x m object의 공간적인 layout을 유지하는 것을 허용해 준다. 
+        * 이런 픽셀과 픽셀의 행동은 이들 자체가 명확한 픽셀 단위의 공간 상호 응답성을 보존하기 위해 신뢰성 있게 잘 할당된, 작은 feature map인 RoI 특징을 필요로 한다.
+        * mask 예측에서 핵심적인 역할을 하는 RoIalign layer만듬 
 iii.	RoIAlign = RoIPool을 개선한 RoIAlign
 1.	RoIPool은 각각의 RoI에서 small feature map을 추출하기 위한 standard operation이었다.
 2.	RoIPool은 처음에 floating number RoI를 피처맵의 개별적인 세분화로 양자화 한다. 이 양자화된 RoI는 그들 스스로가 양자화된 공간적인 bin으로 세분화 된다.
