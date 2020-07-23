@@ -151,15 +151,17 @@ https://arxiv.org/pdf/1703.06870.pdf Facebook Research
         * mask 예측에서 핵심적인 역할을 하는 RoIalign layer 만듬 
             * RoIAlign = RoIPool을 개선한 RoIAlign
             * RoIPool은 각각의 RoI에서 small feature map을 추출하기 위한 standard operation이었다.
-                 * RoIPool은 처음에 floating number RoI를 피처맵의 개별적인 세분화로 양자화 한다. 이 양자화된 RoI는 그들 스스로가 양자화된 공간적인 bin으로 세분화 된다.
+                 * RoIPool은 처음에 floating number RoI를 피처맵의 개별적인 세분화로 양자화 한다. 
+                 * 이 양자화된 RoI는 그들 스스로가 양자화된 공간적인 bin으로 세분화 된다.
                       * 양자화 = 숫자를 표기하는 bit의 수를 줄이는 것.
                       * 양자화는 예를 들면 연속적인 변수 x가 [x/16]을 계산할 때 수행된다.
                       * 이 때 16은 feature map이고, []는 rounding이다.
-           * 마침내 각각의 bin에 의해 커버된 feature value들은 집합으로 묶여진다. (max- pooling에 의함)
-           * 이러한 양자화는 RoI와 추출된 특징 사이에서 잘못된 정렬을 보여준다.
-5.	이건 자그마한 변화에 robust한 impact classification이 아니다. 그리고 이것은 pixel에 정확한 mask를 예측하는 것에 커다란 부정적인 영향을 끼친다.
-6.	이를 설명하기 위해서, input에서 추출된 특징들을 적절하게 배치하면서 RoIPool의 harsh quantization을 다시 옮기는 RoIAlign layer를 제시한다.
-7.	7.	제안된 변화는 단순하다 : 우리는 RoI 경계나 bins의 어떤 양자화라도 피한다. (예를 들어, [x/16]보다는 x/16을 쓴다.) 
+                 * 마침내 각각의 bin에 의해 커버된 feature value들은 집합으로 묶여진다. (max- pooling에 의함)
+                 * 이러한 양자화는 RoI와 추출된 특징 사이에서 잘못된 정렬을 보여준다.
+                 * 이건 자그마한 변화에 robust한 impact classification이 아니다. 
+                 * 이것은 pixel에 정확한 mask를 예측하는 것에 커다란 부정적인 영향을 끼친다.
+                 * 이를 설명하기 위해서, input에서 추출된 특징들을 적절하게 배치하면서 RoIPool의 harsh quantization을 다시 옮기는 RoIAlign layer를 제시한다.
+           * 제안된 변화는 단순하다 : 우리는 RoI 경계나 bins의 어떤 양자화라도 피한다. (예를 들어, [x/16]보다는 x/16을 쓴다.) 
 A.	4개의 규격화된 샘플로 된 location에서 input feature들의 정확한 value를 계산하기 위해 Bilinear interpolation을 쓴다. 그리고 결과를 모은다.  
 B.	결과는 정확한 sampling location이나 얼마나 많은 point들이 sample지에 대해 민감하지 않다.
 C.	4.2에서 보여주듯, RoIAlign은 많은 향상을 이룩했다. 
