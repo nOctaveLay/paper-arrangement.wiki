@@ -59,7 +59,7 @@ https://arxiv.org/pdf/1703.06870.pdf Facebook Research
             * 모든 object들의 correct detection이 필요함
             * 정확하게 각각의 instance들을 분리 해야 함.
 
-        * 이 문제를 해결하기 위해선 Object detection을 할 때 전통적으로 썼던 computer vision task의 요소들을 결합해야 함.
+        * 이 문제를 해결하기 위해선 전통적으로 썼던 Object detection과 관련된 computer vision task의 요소들을 결합해야 함.
 
         * Object detection의 목적 
             * 각각의 object들을 명확히 하고, 사용하는 bounding box를 각각 localize 하고, semantic segmentation 하는 것이다.
