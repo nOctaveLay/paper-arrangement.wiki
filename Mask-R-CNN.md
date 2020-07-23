@@ -44,17 +44,25 @@ https://arxiv.org/pdf/1703.06870.pdf Facebook Research
 ### Introduction 
 * 목표 : instance segmentation을 위해 비교 가능한 framework를 개발하는 것이다.
 * 고려한 사항
-    * Image segmentation -> 모든 object들의 correct detection이 필요하고, 정확하게 각각의 instance들을 분리 해야 하기 때문에 어려움.
-        * 이건 결론적으로 Object detection에서의 전통적인 computer vision task의 요소들을 결합해야 함.
-        * Object detection의 목적 : 각각의 object들을 명확히 하고, 각각의 사용하는 bounding box를 localize 하고, semantic segmentation 하는 것이다.
-            * Semantic segmentation의 목적 : 각각의 pixel을 object instance들을 구별 짓는 것 없이 고정된 카테고리의 집합으로 명확히 하는 것이다. 
+    * Image segmentation 
+        * 문제 
+            * 모든 object들의 correct detection이 필요함
+            * 정확하게 각각의 instance들을 분리 해야 함.
+        * 이 문제를 해결하기 위해선 Object detection을 할 때 전통적으로 썼던 computer vision task의 요소들을 결합해야 함.
+        * Object detection의 목적 
+            * 각각의 object들을 명확히 하고, 사용하는 bounding box를 각각 localize 하고, semantic segmentation 하는 것이다.
+            * Semantic segmentation의 목적 : 
+                * 각각의 pixel을 object instance들을 구별 짓는 것 없이 고정된 카테고리의 집합으로 명확히 하는 것이다. 
+
     * existing branch (Faster R-CNN) + **predict branch** 
         * predict branch : 각각의 Region of Interest(RoI)의 segmentation mask들을 예측하는 branch
         * classification 그리고 bounding box regression을 위한 branch 
         * existing branch와 predict branch를 동시에 첨가함으로서 Faster R-CNN 확장
+
     * Mask branch
         * Mask branch - pixel 단위로 segmentation mask를 예측하면서 각각의 RoI에 적용되는 자그마한 FCN(Fully convolution network)이다.
         * mask branch를 적절하게 설계하는 것은 좋은 결과를 위해 필수적이다.
+
     * RolAlign
         * Faster R-CNN은 network input과 output 사이에서 픽셀 대 픽셀 정렬을 위해 디자인되어있지 않다.
             * 이는 인스턴스 참석을 위한 de facto 핵심 연산인 RolPool이 feature extraction을 위한 거친 공간 정량화(coarse spatial quantization)을 수행하는 방법에 잘 드러나있다.
