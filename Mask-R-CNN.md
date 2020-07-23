@@ -1,3 +1,5 @@
+
+***
 # Mask R-CNN
 
 https://arxiv.org/pdf/1703.06870.pdf Facebook Research
@@ -122,23 +124,23 @@ https://arxiv.org/pdf/1703.06870.pdf Facebook Research
             * Class and box offset을 예측하는 것과 병행하면서 (parallel) 각각의 RoI를 위해 binary mask를 산출한다. 
                * 이는 classification이 원래 mask prediction에 의존하는 것과는 정반대의 시스템이다.
                * Bounding box classification과 regression을 병행으로 처리할 때에는 Fast R-CNN 방식을 따른다.)
-4.	Training 하는 동안 각각의 sampled RoI에서 multi task loss를 다음과 같이 정의한다
-A.	L = L(class) + L(box) + L(mask)
-i.	L(class) = the classification loss
-ii.	L(box) = the bounding-box loss
-iii.	L(class) 와 L(box)는 identical하다.
-iv.	Mask branch는 각각의 RoI만큼의 K m^2 dimensional output을 가지고 있다.
-1.	이것은 m * m resolution을 가진 K binary mask로 encode 됨을 의미한다.
-2.	One for each of the K classes.
-v.	우리가 각 픽셀마다 sigmoid 함수를 적용시키기 위해서, L(mask)는 평균적인 binary cross-entropy loss로 정의된다.
-vi.	Ground truth class k와 연관된 RoI를 위해서, L(mask)는 오직 k-th mask로 정의된다. (다른 마스크는 loss에 기여하지 못한다.)
-vii.	L(mask)의 이런 정의는 class들과 경쟁하는 일 없이 network에게 mask를 모든 class를 위해 생성하도록 허락해준다.
-1.	Output mask를 선택하기 위해 사용되는 class label을 예측하기 위해서 전용 classification branch에 의존한다.
-2.	이건 mask와 class prediction을 분리시킨다.
-viii.	이건 FCNs에서 픽셀 별로 multinomial cross-entropy loss와 softmax를 사용하는 semantic segmentation에 적용할 때랑 다른 방식이다. (이런 방식들은 class를 가로지르는 mask를 완성시킨다. )
-1.	Mask R-CNN은 sigmoid와 binary loss를 쓴다 할지라도 class를 가로지르는 mask를 완성시키지 않는다.
-C.	Mask Representation 
-i.	Mask는 input object의 공간적인 layout을 해석한다.
+* Training 하는 동안 각각의 sampled RoI에서 multi task loss를 다음과 같이 정의한다
+    * L = L(class) + L(box) + L(mask)
+        * L(class) = the classification loss
+        * L(box) = the bounding-box loss
+        * L(class) 와 L(box)는 identical하다.
+        * Mask branch는 각각의 RoI만큼의 K m^2 dimensional output을 가지고 있다.
+            * 이것은 m * m resolution을 가진 K binary mask로 encode 됨을 의미한다.
+            * One for each of the K classes.
+        * 우리가 각 픽셀마다 sigmoid 함수를 적용시키기 위해서, L(mask)는 평균적인 binary cross-entropy loss로 정의된다.
+        * Ground truth class k와 연관된 RoI를 위해서, L(mask)는 오직 k-th mask로 정의된다. (다른 마스크는 loss에 기여하지 못한다.)
+        * L(mask)의 이런 정의는 class들과 경쟁하는 일 없이 network에게 mask를 모든 class를 위해 생성하도록 허락해준다.
+            * Output mask를 선택하기 위해 사용되는 class label을 예측하기 위해서 전용 classification branch에 의존한다.
+            * 이건 mask와 class prediction을 분리시킨다.
+        * 이건 FCNs에서 픽셀 별로 multinomial cross-entropy loss와 softmax를 사용하는 semantic segmentation에 적용할 때랑 다른 방식이다. (이런 방식들은 class를 가로지르는 mask를 완성시킨다. )
+            * Mask R-CNN은 sigmoid와 binary loss를 쓴다 할지라도 class를 가로지르는 mask를 완성시키지 않는다.
+        * Mask Representation 
+            * Mask는 input object의 공간적인 layout을 해석한다.
 1.	불가피하게 fully-connected layers(fc)에 의해서 short output vector로 축소되는 Class label 또는 box offset과는 다르게, 마스크의 공간적인 구조를 추출하는 것이 convolution에 의해 제공되는 픽셀 단위의 상호 반응성에 의해 자연스럽게 설명된다.
 2.	Mask 예측을 위해 fc layer를 resort 하는 기존의 방법과는 다르게, mask R-CNN의 fully convolutional representation은 거의 parameter가 필요하지 않고, 실험에서 제시된 것처럼 더 정확하다
 ii.	특히, 우리는 FCN을 사용해서 각각의 RoI로부터 m x m mask를 예측할 수 있다. ( J. Long, E. Shelhamer, and T. Darrell. Fully convolutional networks for semantic segmentation. In CVPR, 2015)
@@ -156,3 +158,4 @@ i.	이 때 16은 feature map이고, []는 rounding이다.
 5.	이건 자그마한 변화에 robust한 impact classification이 아니다. 그리고 이것은 pixel에 정확한 mask를 예측하는 것에 커다란 부정적인 영향을 끼친다.
 6.	이를 설명하기 위해서, input에서 추출된 특징들을 적절하게 배치하면서 RoIPool의 harsh quantization을 다시 옮기는 RoIAlign layer를 제시한다.
 7.	
+
