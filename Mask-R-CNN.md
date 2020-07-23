@@ -148,11 +148,11 @@ https://arxiv.org/pdf/1703.06870.pdf Facebook Research
     * 특히, 우리는 FCN을 사용해서 각각의 RoI로부터 m x m mask를 예측할 수 있다. ( J. Long, E. Shelhamer, and T. Darrell. Fully convolutional networks for semantic segmentation. In CVPR, 2015)
         * 이건 mask branch에 있는 각각의 layer가 공간적인 layout을 공간 차원을 부족하게 만드는 vector representation으로 바뀌는 일 없이 정확한 m x m object의 공간적인 layout을 유지하는 것을 허용해 준다. 
         * 이런 픽셀과 픽셀의 행동은 이들 자체가 명확한 픽셀 단위의 공간 상호 응답성을 보존하기 위해 신뢰성 있게 잘 할당된, 작은 feature map인 RoI 특징을 필요로 한다.
-        * mask 예측에서 핵심적인 역할을 하는 RoIalign layer만듬 
-iii.	RoIAlign = RoIPool을 개선한 RoIAlign
-1.	RoIPool은 각각의 RoI에서 small feature map을 추출하기 위한 standard operation이었다.
-2.	RoIPool은 처음에 floating number RoI를 피처맵의 개별적인 세분화로 양자화 한다. 이 양자화된 RoI는 그들 스스로가 양자화된 공간적인 bin으로 세분화 된다.
-A.	양자화 = 숫자를 표기하는 bit의 수를 줄이는 것.
+        * mask 예측에서 핵심적인 역할을 하는 RoIalign layer 만듬 
+            * RoIAlign = RoIPool을 개선한 RoIAlign
+            * RoIPool은 각각의 RoI에서 small feature map을 추출하기 위한 standard operation이었다.
+                 * RoIPool은 처음에 floating number RoI를 피처맵의 개별적인 세분화로 양자화 한다. 이 양자화된 RoI는 그들 스스로가 양자화된 공간적인 bin으로 세분화 된다.
+                      * 양자화 = 숫자를 표기하는 bit의 수를 줄이는 것.
 B.	양자화는 예를 들면 연속적인 변수 x가 [x/16]을 계산할 때 수행된다.
 i.	이 때 16은 feature map이고, []는 rounding이다.
 3.	마침내 각각의 bin에 의해 커버된 feature value들은 집합으로 묶여진다. (max- pooling에 의함)
