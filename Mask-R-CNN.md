@@ -196,18 +196,21 @@ https://arxiv.org/pdf/1703.06870.pdf Facebook Research
                * RoIWarp는 bilinear resampling이 적용됬다. 
                * 하지만 RoI를 양자화 시킨 후 실행시켰기 때문에, RoIPool과 동등하게 작동했다.
           
-iv.	Network Architecture
-1.	이거에 대한 접근을 듣기 전에, Mask R-CNN을 다양한 구조에서 인스턴스화 시킬 필요가 있다.
-2.	명백하게, 1. The convolutional backbone architecture와 network head를 분리시켰다.
-A.	1. Convolutional backbone architecture는 전체적인 이미지의 특징 추출에 사용된다.
-i.	Backbone architecture는 network depth feature를 사용하는 것으로 정의한다.
-ii.	Depth 50 또는 101 layer를 갖고 있는 ResNet과 ResNeXt 네트워크를 평가한다.
-1.	ResNet을 가지고 있는 Faster R-CNN의 기본적인 구현은 4개의 stage로 되어있는 최종적인 convolutional layer로부터 특징을 추출한다. (이를 C4라고 부른다.)
-2.	ResNet-50을 가지고 있는 backbone은 ResNet-50-C4라고 불린다. 이는 일반적으로 ResNet에 사용된다.
-iii.	Lin et al.에 의해 주장된 훨씬 더 효율적인 backbone : Feature Pyramid Network(FPN)이라고 불린다. 
-1.	FPN은 lateral connection으로 single scale input으로부터 network feature pyramid를 짓기 위해 top-down architecture를 사용한다.
-2.	FPN backbone을 가지고 있는 Faster R-CNN은 그들의 크기에 따라서 다른 레벨의 feature pyramid에서 RoI 특징들을 추출한다. 그러나 이것은 달리 말하자면 일반적인 ResNet과 유사한 접근을 가진다.
-3.	특징 추출에 있어서 Mask R-CNN에 ResNet-FPN backbone을 사용하는 것은 정확도와 speed에 있어서 훌륭한 결과물을 산출했다. 
+* Network Architecture
+    * 이거에 대한 접근을 듣기 전에, Mask R-CNN을 다양한 구조에서 인스턴스화 시킬 필요가 있다.
+    * 명백하게, The convolutional backbone architecture와 network head를 분리시켰다.
+        * Convolutional backbone architecture
+            * Convolutional backbone architecture는 전체적인 이미지의 특징 추출에 사용된다.
+                * Backbone architecture는 network depth feature를 사용하는 것으로 정의한다.
+                * Depth 50 또는 101 layer를 갖고 있는 ResNet과 ResNeXt 네트워크로 주로 구성된다.
+                    * ResNet 네트워크
+                        * ResNet을 가지고 있는 Faster R-CNN의 기본적인 구현은 4개의 stage로 되어있는 최종적인 convolutional layer로부터 특징을 추출한다. (이를 C4라고 부른다.)
+                        * ResNet-50을 가지고 있는 backbone은 ResNet-50-C4라고 불린다. 이는 일반적으로 ResNet에 사용된다.
+                * Lin et al.에 의해 주장된 훨씬 더 효율적인 backbone은 Feature Pyramid Network(FPN)이라고 불린다. 
+                    * FPN은 lateral connection으로 single scale input으로부터 network feature pyramid를 짓기 위해 top-down architecture를 사용한다.
+                    * FPN backbone을 가지고 있는 Faster R-CNN은 그들의 크기에 따라서 다른 레벨의 feature pyramid에서 RoI 특징들을 추출한다. 
+                    * 달리 말하자면 일반적인 ResNet과 유사한 접근을 가진다.
+               * 특징 추출에 있어서 Mask R-CNN에 ResNet-FPN backbone을 사용하는 것은 정확도와 speed에 있어서 훌륭한 결과물을 산출했다. 
 B.	2. Network head는 bounding box recognition과 각 RoI에 독립적으로 적용되는 mask prediction에 사용된다. 
 i.	Network head에서 우리는 우리가 추가했던 fully convolutional mask prediction branch에 과거의 일들 안에서 제시되었던 구조를 면밀히 따른다.
 ii.	더 정확히, 우리는 ResNet과 FPN 논문에서 온 Faster R-CNN box head를 확장한다.
