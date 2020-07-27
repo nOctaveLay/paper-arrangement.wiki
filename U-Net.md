@@ -113,4 +113,22 @@
 ## Data Augmentation
 * network에게 desired invariance와 robustness properties를 가르치는 것은 데이터 증가에 필수적이다.
     * 오직 아주 소수의 training sample만 가능할 때.
-    
+* microscopical image들의 경우, 우리는 회색값 변동과 변형에 대한 robustness 뿐만 아니라 shift, rotataion invariance도 필요하다.
+    * 특히, 학습 샘플들의 랜덤 탄성 변형은 매우 적은 annotated image로 segmentation network학습에 대한 핵심 concept인거 같아 보인다.
+* smooth deformation을 생성
+    * random displacement vector 생성 
+    * 거친 3 x 3 격자 이용
+    * 그 배치는 10pixel의 표준 편차로 Gaussian distribution에서 sample되었다.
+* 픽셀 단위의 배치는 bicubic interpolation을 이용해 계산되었다.
+* contracting path에 있는 end에서 Drop out layer들은 더 많은 명시적인 데이터 증가를 수행했다.
+
+
+## Experiments
+* 3개의 다른 segmentation 의 application을 설명한다.
+* 첫 번째 task는 electron microscopic recoding에서 neuronal structure를 segmentation 하는 것이다.
+    * Training data = 30개의 이미지 (512 x 512)
+    * 각각의 이미지는 cells(white) 와 membranes(black)의 cell을 위한 corresponding fully annotated ground truth segmentation map에서 왔다.
+* evaluation은 예측되는 membrane probability map을 organizer에게 보냄으로서 얻어진다.
+    * Evaluation은 맵을 10개의 다른 레벨과 "warping error", "Rand error", "pixel error"에 대한 계산으로 thresholding 함으로써 완료된다.
+* u-net (평균 7번의 input data의 rotated version을 가진다.) 은 사전/후처리 없이 0.0003529 정도의 warping error, 0.0382의 rand error를 얻을 수 있다.
+* 이건 sliding window convolutional network result보다 훨씬 더 좋다.
