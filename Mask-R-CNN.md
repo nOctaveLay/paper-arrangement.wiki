@@ -211,14 +211,13 @@ https://arxiv.org/pdf/1703.06870.pdf Facebook Research
                     * FPN backbone을 가지고 있는 Faster R-CNN은 그들의 크기에 따라서 다른 레벨의 feature pyramid에서 RoI 특징들을 추출한다. 
                     * 달리 말하자면 일반적인 ResNet과 유사한 접근을 가진다.
                * 특징 추출에 있어서 Mask R-CNN에 ResNet-FPN backbone을 사용하는 것은 정확도와 speed에 있어서 훌륭한 결과물을 산출했다. 
-B.	2. Network head는 bounding box recognition과 각 RoI에 독립적으로 적용되는 mask prediction에 사용된다. 
-i.	Network head에서 우리는 우리가 추가했던 fully convolutional mask prediction branch에 과거의 일들 안에서 제시되었던 구조를 면밀히 따른다.
-ii.	더 정확히, 우리는 ResNet과 FPN 논문에서 온 Faster R-CNN box head를 확장한다.
- 
-iii.	ResNet-C4 backbone은 ResNet의 compute-intensive한 5개의 stage를 포함한다.
-iv.	FPN에서, backbone은 이미 res5를 포함하고 있다. 그리고 더 적은 filter를 사용하는 더 효율적인 head를 위해 허용한다.
-3.	Mask branch는 직관적인 구조를 가지고 있다.
-A.	더 복잡한 디자인은 성능을 향상시킬 수도 있겠지만 우리의 관심사는 아니다.
+        * Network head는 bounding box recognition과 각 RoI에 독립적으로 적용되는 mask prediction에 사용된다. 
+             * ResNet과 FPN 논문에서 온 Faster R-CNN box head를 확장한다.
+             * ResNet-C4 backbone은 ResNet의 compute-intensive한 5개의 stage를 포함한다.
+             * FPN에서, backbone은 이미 res5를 포함하고 있다. 
+                 * 더 적은 filter를 사용하는 더 효율적인 head를 위해 res5를 허용한다.
+        * Mask branch는 직관적인 구조를 가지고 있다.
+            * 더 복잡한 디자인은 성능을 향상시킬 수도 있겠지만 우리의 관심사는 아니다.
 
 ## Implementation Details
 1.	Hyper-parameters를 Fast/Faster R-CNN work로 설정했다.
