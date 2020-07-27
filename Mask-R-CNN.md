@@ -20,6 +20,10 @@ https://arxiv.org/pdf/1703.06870.pdf Facebook Research
 
 * 코드 : https://github.com/facebookresearch/Detectron
 
+* R-CNN : Bounding box object detection 하기 위함
+
+* Image segmentation - Instance first strategy
+
 ### Mask R-CNN의 원리
 
 * Faster R-CNN (class label, bounding-box offset) + object mask
@@ -220,23 +224,28 @@ https://arxiv.org/pdf/1703.06870.pdf Facebook Research
             * 더 복잡한 디자인은 성능을 향상시킬 수도 있겠지만 우리의 관심사는 아니다.
 
 ## Implementation Details
-1.	Hyper-parameters를 Fast/Faster R-CNN work로 설정했다.
-A.	이렇게 결정할지라도, instance segmentation system은 robust함을 알아냈다.
-B.	훈련
-i.	Fast R-CNN에 있을 때에는 RoI가 positive라고 생각됨 (만약 RoI가 적어도 0.5의 ground-truth box를 가지고 있는 IoU를 가지고 있다면) 그렇지 않다면 negative로 간주
-1.	L(mask)는 positive RoI를 가짐
-2.	Mask target은 RoI와 RoI와 연관된 ground-truth mask의 교차지점이다.
-ii.	Image-centric training을 적용시킴
-1.	800 픽셀로 이미지가 resize 될 수 있음
-2.	각각의 mini batch는 GPU당 이미지 2개로 잡음
-3.	이미지는 positive : negative = 1:3인 N sampled RoI를 가지고 있음
-4.	N은 64이거나 (C4 backbone에 의함) 512이다. (FPN에 의함)
-5.	이 논문에서는 160k개의 iteration을 위해 8개의 GPU를 이용 (그러므로 mini batch size가 16) 학습률은 0.02로 120K번의 iteration에서 10개가 감소했다.
-6.	0.0001의 weight decay를 사용했고, 0.9의 모멘텀을 사용했다.
-7.	ResNeXt에서, GPU당 1개의 이미지를 사용했고, 같은 수의 iteration을 사용했으며, starting learning rate는 0.01이었다.
-8.	RPN anchor는 5 scale과 3 aspect ratio로 늘렸다. 
-9.	편안한 제거를 위해서, RPN은 각각 훈련된다. 그리고 Mask R-NN과 같은 특징을 공유하지도 않는다. 명시되지 않는다면
-10.	RPN과 Mask R-CNN은 같은 backbone을 가지고 있다. 그래서 그들은 공유 가능하다.
+* Hyper-parameters를 Fast/Faster R-CNN work로 설정했다.
+    * 이렇게 결정할지라도, instance segmentation system은 robust함을 알아냈다.
+* 훈련
+    * Fast R-CNN에 있을 때에는 RoI가 positive라고 생각됨 (만약 RoI가 적어도 0.5의 ground-truth box를 가지고 있는 IoU를 가지고 있다면) 그렇지 않다면 negative로 간주
+        * L(mask)는 positive RoI를 가짐
+        * Mask target은 RoI와 RoI와 연관된 ground-truth mask의 교차지점이다.
+    * Image-centric training을 적용시킴
+        * 800 픽셀로 이미지가 resize 될 수 있음
+        * 각각의 mini batch는 GPU당 이미지 2개로 잡음
+        * 이미지는 positive : negative = 1:3인 N sampled RoI를 가지고 있음
+        * N은 64이거나 (C4 backbone에 의함) 512이다. (FPN에 의함)
+        * 이 논문에서는 160k개의 iteration을 위해 8개의 GPU를 이용 (그러므로 mini batch size가 16) 
+            * 학습률은 0.02로 120K번의 iteration에서 10개가 감소했다.
+        * 0.0001의 weight decay를 사용했고, 0.9의 모멘텀을 사용했다.
+        * ResNeXt에서, GPU당 1개의 이미지를 사용했고, 같은 수의 iteration을 사용 
+            * starting learning rate는 0.01이었다.
+        * RPN anchor는 5 scale과 3 aspect ratio로 늘렸다. 
+    * 쉽게 모델이나 feature를 제거하기 위해서, RPN은 각각 훈련된다. 
+        * 명시되지 않는다면 Mask R-NN과 같은 특징을 공유하지도 않는다. 
+    * RPN과 Mask R-CNN은 같은 backbone을 가지고 있다.
+        * 따라서, 공유 가능하다.
+
 2.	Inference (추론)
 A.	Test 때 C4 backbone에서 제시된 숫자는 300이었다. 그리고 FPN에서 제시된 숫자는 1000이었다.
 B.	이러한 제안들에 우리는 Non maximum suppression으로 따라와지는 box prediction branch를 넣었다.
