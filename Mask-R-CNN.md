@@ -246,13 +246,15 @@ https://arxiv.org/pdf/1703.06870.pdf Facebook Research
     * RPN과 Mask R-CNN은 같은 backbone을 가지고 있다.
         * 따라서, 공유 가능하다.
 
-2.	Inference (추론)
-A.	Test 때 C4 backbone에서 제시된 숫자는 300이었다. 그리고 FPN에서 제시된 숫자는 1000이었다.
-B.	이러한 제안들에 우리는 Non maximum suppression으로 따라와지는 box prediction branch를 넣었다.
-C.	이 mask branch는 가장 높은 스코어를 매긴 100개의 detection box에 적용되었다.
-D.	이게 훈련에 사용된 parallel computation과는 다른 길일지라도, 이것은 간섭의 스피드를 증가시키고, 정확도를 향상시킨다. (적은, 더 정확한 RoI들의 사용에 의해)
-E.	Mask branch는 RoI마다 K마스크를 예측할 수 있다. 그러나 여기선 k번째 마스크를 사용했다. (k는 classification branch에 의해 예측되는 class이다.)
-F.	M x m floating number mask output은 다음에 RoI 사이즈로 리사이즈 된다. 그리고 0.5 threshold로 이분화된다.
-3.	우리가 위에 있는 100개의 detection box의 마스크를 계산할 때, Mask R-CNN은 Faster R-NN보다 작은 오버헤드만 더한다는 것을 명심해라
+* Inference (추론)
+    * Test 때 C4 backbone에서 제시된 숫자는 300이었다. 그리고 FPN에서 제시된 숫자는 1000이었다.
+    * Non maximum suppression으로 결론이 나는 box prediction branch를 넣었다.
+    * 이 mask branch는 가장 높은 스코어를 매긴 100개의 detection box에 적용되었다.
+        * Mask R-CNN은 Faster R-NN보다 작은 오버헤드만 더한다는 것을 명심해라
 
-
+    * 이게 훈련에 사용된 parallel computation과는 다른 길이다.
+        * 그렇지만 이것은 간섭의 스피드를 증가시키고, 정확도를 향상시킨다. 
+        * 더 적지만 더 정확한 RoI를 사용했을 시에만 해당된다.
+    * Mask branch는 RoI마다 K마스크를 예측할 수 있다. 그러나 여기선 k번째 마스크를 사용했다. 
+        * k는 classification branch에 의해 예측되는 class이다.
+    * M x m floating number mask output은 다음에 RoI 사이즈로 리사이즈 된다. 그리고 0.5 threshold로 이분화된다.
