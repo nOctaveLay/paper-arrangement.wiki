@@ -79,6 +79,38 @@
 * Expansive path - 항상 ReLU를 씀
     * 2x2 convolution (up-convolution)으로 산출되는 feacure map의 upsampling
         * 이 convolution은 feature channels의 수를 반으로 쪼갠다.
-    *contracting path에서 적당히 잘라진 feature map의 concatenation
+    * contracting path에서 적당히 잘라진 feature map의 concatenation
+        * cropping은 모든 convolution 안에서 가장자리 pixel들의 loss때문에 중요하다.
     * 각각 두 개의 3x3 컨볼루션
-  
+* 마지막 layer에서는 각각의 64 component feature vector를 원하는 class number로 매핑시켜주는 데 1 x 1 convolution을 사용한다.
+* input tile size가 x축이든 y축이든 2x2 max-pooling operation이 되도록 하는 게 중요하다.  
+
+## Training
+* input image와 연관된 segmentation map은 network 학습에 사용
+    * stochastic gradient descent implementation
+* output image는 일정한 가장자리 width를 가지고 있는 input 보다 작다.
+    * unpadded convolution 때문
+* large batch size 위에 있는 large input tile을 씀
+    * overhead를 minimize하고, GPU memory의 사용을 최대화하기 위함
+    * 작은 이미지에는 작은 batch를 씀
+* momentum을 크게 함 (0.99)
+    * 과거에 보였던 training sample들의 많은 수가 현재의 최적화 step에서 update를 결정하도록 하기 위함.
+* energy function
+    * cross entropy loss function과 결합된 최종 feature map을 넘어선 pixel-wise soft-max에 의해 계산
+    * [수식]
+* cross entropy
+    * [수식]
+* Pre compute weight map
+    * 각각의 ground truth segmentation이 training data set으로 특정 class에서 픽셀의 다른 빈도를 보상하기 위해.
+    * 각각의 ground truth segmentation이 network가 작은 seperation border를 학습하도록 강요한다.
+* Seperation border
+    * morphological operation으로 계산된다.
+* weight가 처음부터 좋은 게 좋다.
+    * 그렇지 않으면, 다른 부분은 절대 기여하지 않는 반면에 network의 일부분이 과도한 activation을 준다.
+    * 이상적으로, 처음 weight가 적용될 수 있다. 그래서 각각의 network 안에 있는 feature map은 근사적으로 unit variance를 갖는다.
+    * architecture와 같이 있는 network를 위해서 (convolution과 ReLU layer들을 대체하면서) 표준 편차를 가지는 Gaussian distribution으로 부터 initial weight를 그림으로서 얻을 수 있다.
+
+## Data Augmentation
+* network에게 desired invariance와 robustness properties를 가르치는 것은 데이터 증가에 필수적이다.
+    * 오직 아주 소수의 training sample만 가능할 때.
+    
