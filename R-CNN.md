@@ -62,4 +62,24 @@ CNN은 1990년대에 많이 사용되었으나, support vector machine의 부상
 #### 첫 번째 접근 : localization을 regression problem으로 프레임을 씌워보자.
 하지만, Szegedy에서의 연구는 이러한 전략이 현실에서는 잘 되지 않았다고 말했다.
 대안책으로 sliding-window detector를 개발했다.
-CNN은 특히 적어도 20년동안 이러한 방식으로 사용되었다. 
+CNN은 특히 object category에 한정해서 (예를들면 face나 pedestrian으로서) 적어도 20년동안 이러한 방식으로 사용되었다. 
+높은 공간 resolution을 유지하기 위해서, 이런 CNN들은 2개의 convolutional layer와 1개의 pooling layer만 가져야 했다.
+
+sliding-window 접근을 적용하는 것을 고려했다. 
+하지만, 5개의 convolutional layer를 갖고 있는 R-CNN 네트워크의 높은 곳에 있는 unit들은 input image 안에서 매우 큰 receptive field(195 x 195)와 stride(32 x 32)를 들을 가진다.
+이것은 sliding-window 패러다임 안에서 정확한 localization을 만든다.
+
+### 두 번째 접근 : regions을 사용한 인식 ("recognition using resion") 패러다임 안에서 작동시키는 것
+object detection(object를 판단하는 것)과 semantic segmentation(장면을 완벽하게 분류하는 것)에서 성공적이었다.
+
+테스트 때, 
+input image를 위해서 2000개의 카테고리에 독립적인 region proposal들을 생성했다.
+CNN을 사용해서 각각의 proposal에서 fixed-length feature vector를 추출한다.
+그리고 각각의 region을 category에 특징적인 linear SVM으로 분류한다.
+
+각 region proposal마다 고정된 사이즈의 CNN input을 계산하기 위해서 단순한 테크닉을 사용한다.
+Figure 1은 method에 대한 개략적인 이해를 보여주고, 결과물의 일부를 highlight한다.
+우리의 시스템이 CNN과 region proposal을 결합하기 때문에, 우리는 이 방법은 R-CNN : regions with CNN feature라고 이름 붙였다.
+
+### update version
+이 논문의 업
