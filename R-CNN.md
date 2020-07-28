@@ -86,6 +86,15 @@ Figure 1은 method에 대한 개략적인 이해를 보여주고, 결과물의 �
 R-CNN을 200개의 class ILSVRC2014 detection dataset에서 돌린 최근의 제안된 OverFeat detection system과 R-CNN의 직접적인 비교분석을 제공한다.
 detection : OverFeat < R-CNN
 
-## detection에서 직면된 두 번째 문제 : labeled data가 부족하고, 현재 사용가능한 데이터 양이 부족:
-conventional solution : **unsupervised** pre-training (비지도 사전 학습) & supervised fine-tuning
-하지만 이 논문에서는 **supervised** pre-training (지도 사전 학습) 
+### detection에서 직면된 두 번째 문제 : labeled data가 부족하고, 현재 사용가능한 데이터 양이 부족:
+conventional solution : supervised fine-tuning 후 **unsupervised** pre-training (비지도 사전 학습) 
+하지만 이 논문에서는 domain-specific fine-tuning (PASCAL에 적용) 후 **supervised** pre-training (지도 사전 학습) 
+이 방식이 데이터가 부족할 때 high-capacity CNN을 학습시키는 것을 위해서는 효율적인 패러다임이다.
+
+이 실험에서, detection을 위한 fine-tuning은 mAP performance를 8%나 상승시켰다.
+fine tuning 후, HOG를 기본으로 한 deformable part model (DPM)이 33퍼의 mAP를 얻은 것에 비해, VOC에서 mAP를 54퍼나 얻었다.
+
+이 논문은 장면 분류, fine-grained sub-categorization, domain adaptation 같은 몇 개의 recognition 과제에 훌륭한 성과를 드러내면서 Krizhevsky의 CNN이 blackbox feature extractor로 사용될 수 있다는 것을 보여준 Donahue et al의 동시대의 다른 모델들을 지적한다.
+
+### efficient
+유일하게 클래스에 특별한 계산은 합리적으로 작은 행렬 벡터 곱과 greedy non-maximum suppression으로 구성되어있다.
