@@ -69,7 +69,7 @@ sliding-window 접근을 적용하는 것을 고려했다.
 하지만, 5개의 convolutional layer를 갖고 있는 R-CNN 네트워크의 높은 곳에 있는 unit들은 input image 안에서 매우 큰 receptive field(195 x 195)와 stride(32 x 32)를 들을 가진다.
 이것은 sliding-window 패러다임 안에서 정확한 localization을 만든다.
 
-### 두 번째 접근 : regions을 사용한 인식 ("recognition using resion") 패러다임 안에서 작동시키는 것
+#### 두 번째 접근 : regions을 사용한 인식 ("recognition using resion") 패러다임 안에서 작동시키는 것
 object detection(object를 판단하는 것)과 semantic segmentation(장면을 완벽하게 분류하는 것)에서 성공적이었다.
 
 테스트 때, 
@@ -98,3 +98,4 @@ fine tuning 후, HOG를 기본으로 한 deformable part model (DPM)이 33퍼의
 
 ### efficient
 유일하게 클래스에 특별한 계산은 합리적으로 작은 행렬 벡터 곱과 greedy non-maximum suppression으로 구성되어있다.
+이런 계산적인 속성은 모든 범주에 의해서 공유되며 이전에 사용된 region feature보다 크기가 더 낮은 특성에서 따온 것이다.
