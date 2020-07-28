@@ -20,7 +20,8 @@ CNN과 region proposal을 결합하는 것을 R-CNN이라고 부르기로 함 ->
 R-CNN과 OverFeat에 대한 비교
 
 ## Introduction
-visual recognition task : 과거에는 SIFT와 HOG를 이용한 방법을 많이 했음
+### visual recognition task 
+과거에는 SIFT와 HOG를 이용한 방법을 많이 했음
 
 하지만 PASCAL VOC 물체 검출을 살펴봤을 때, 2010-2012년 동안 발전은 더뎠다.
 (앙상블 시스템을 구축하는 것과 성공적인 방법에 대한 작은 변화를 채택하는 것으로 얻어진 작은 이득들만 있었다.)
@@ -28,5 +29,21 @@ visual recognition task : 과거에는 SIFT와 HOG를 이용한 방법을 많이
 SIFT와 HOG는 블록 방향 히스토그램이다.
 
     블록 방향 히스토그램 : 대략적으로 V1에 있는 복잡한 세포들과 결합시킬 수 있는 표현이다.
-
     V1 :  영장류의 시각 경로에서 첫번째 대뇌 피질 부위.
+
+### 인지는 downstream에 있는 여러 단계로 일어난다.
+
+이는 더 정보가 많은 feature를 계산하기 위해 계층적이고, 다중 스테이지 프로세스가 있을 것이라는 생각에 이르렀다.
+
+### Fukushima의 neocognitron [19]
+
+패턴 인식에서, 생물학적으로 영감을 받은 계층적이고 이동에 불변한 모델이다.
+계층적이고 많은 스테이지가 있을 것이다라는 가정에서 시작한 과정의 앞선 시도였다.
+하지만 이는 supervised training algorithm(지도 학습 알고리즘)이 부족했다.
+
+이런 알고리즘이 Rumelhart et al.[33]에 의해 개발된 후, LeCun et al.[26]은 back-propagation 쪽으로 통하는 stochastic gradient descent가 CNN(convolutional neural network)를 학습하는데 효과적이라는 것을 알았다.
+
+### CNN
+neocognitron을 확장하는 모델의 class
+CNN은 1990년대에 많이 사용되었으나, support vector machine의 부상으로 인해 주류에서 밀려나고 말았다.
+2012년, Krizhevsky et al [25]는 CNN에 대한 관심을 다시 일으켰다.
