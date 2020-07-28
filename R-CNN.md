@@ -13,7 +13,7 @@ code : http://www.cs.berkeley.edu/˜rbg/rcnn.
 1. high-capacity convolutional neural networks (CNNS)을 bottom-up region proposal에 적용
    * object들을 localize하고 segment하기 위함
 
-2. label이 붙여진 training data가 부족할 때, 보조적인 task를 위해 지도 선 학습 (정답을 알려주며 학습하는 것을 우선 하는 것)은 후에 domain-specific fine tuning을 할 때 중요한 performance boost를 산출
+2. label이 붙여진 training data가 부족할 때, 보조적인 task를 위해 지도 선 학습 (정답을 알려주며 학습하는 것을 우선 하는 것)은 이전에 domain-specific fine tuning을 할 때 중요한 performance boost를 산출
 
 CNN과 region proposal을 결합하는 것을 R-CNN이라고 부르기로 함 -> Regions with CNN features.
 
@@ -82,4 +82,10 @@ Figure 1은 method에 대한 개략적인 이해를 보여주고, 결과물의 �
 우리의 시스템이 CNN과 region proposal을 결합하기 때문에, 우리는 이 방법은 R-CNN : regions with CNN feature라고 이름 붙였다.
 
 ### update version
-이 논문의 업
+이 논문의 업데이트 버전에서, 
+R-CNN을 200개의 class ILSVRC2014 detection dataset에서 돌린 최근의 제안된 OverFeat detection system과 R-CNN의 직접적인 비교분석을 제공한다.
+detection : OverFeat < R-CNN
+
+## detection에서 직면된 두 번째 문제 : labeled data가 부족하고, 현재 사용가능한 데이터 양이 부족:
+conventional solution : **unsupervised** pre-training (비지도 사전 학습) & supervised fine-tuning
+하지만 이 논문에서는 **supervised** pre-training (지도 사전 학습) 
