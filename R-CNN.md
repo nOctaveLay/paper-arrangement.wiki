@@ -99,3 +99,17 @@ fine tuning 후, HOG를 기본으로 한 deformable part model (DPM)이 33퍼의
 ### efficient
 유일하게 클래스에 특별한 계산은 합리적으로 작은 행렬 벡터 곱과 greedy non-maximum suppression으로 구성되어있다.
 이런 계산적인 속성은 모든 범주에 의해서 공유되며 이전에 사용된 region feature보다 크기가 더 낮은 특성에서 따온 것이다.
+
+### 이해
+우리의 접근의 실패한 모드를 이해하는 것은 이것을 향상시키는 데 중요하다. 
+Hoiem et al의 detection analysis tool로 report를 결론내릴 것이다.
+이러한 분석의 즉각적인 결과로서, simple bounding box regression method가 mislocalization을 줄이는 것을 중요하게 설명할 것이다.
+mislocalization은 error mode에서 가장 많이 나온다.
+technical detail을 개발하기 전에, R-CNN이 region에서 작동하기 때문에 이게 semantic segmentation으로 확장되는 것은 자연스러운 일이다.
+자그마한 수정으로, 경쟁적인 결과물을 얻을 수 있었따.
+
+## Object detection with R-CNN
+object detection system은 3개의 모듈로 구성된다.
+1. category-independent region proposals
+2. large convolutional neural network
+3. a set of class specific linear SVMs
