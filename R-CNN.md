@@ -125,7 +125,7 @@ Hoiem et al의 detection analysis tool로 report를 결론내릴 것이다.
 이러한 분석의 즉각적인 결과로서, simple bounding box regression method가 mislocalization을 줄이는 것을 중요하게 설명할 것이다.
 mislocalization은 error mode에서 가장 많이 나온다.
 technical detail을 개발하기 전에, R-CNN이 region에서 작동하기 때문에 이게 semantic segmentation으로 확장되는 것은 자연스러운 일이다.
-자그마한 수정으로, 경쟁적인 결과물을 얻을 수 있었따.
+자그마한 수정으로, 경쟁적인 결과물을 얻을 수 있었다.
 
 ## Object detection with R-CNN
 object detection system은 3개의 모듈로 구성된다.
@@ -136,5 +136,10 @@ object detection system은 3개의 모듈로 구성된다.
 ### Module design
 **Region proposals** - 최근 연구의 다양성은 category에 독립적인 region proposal을 만들기 위해 method를 제공한다.
 
-**Feature extraction** - 각각의 region proposal에서 Krizhevsky et al.에 의해 묘사된 CNN의 Caffe를 사용한 구현을 사용해서 4096개의 차원을 가진 feature vector를 추출한다. 
+**Feature extraction** - 각각의 region proposal에서 Krizhevsky et al.에 의해 묘사된 CNN의 Caffe를 사용한 구현을 사용해서 4096개의 차원을 가진 feature vector를 추출한다.
+ 
+Feature은 5개의 convolutional layer와 2개의 fully connected layer를 통해 mean-subtracted 227 x 227 RGB 이미지를 forward propagating하는 것에 의해 계산된다.
 
+더 자세한 언급 [24,25]번 논문 참조
+
+region proposal을 위한 feature를 계산하기 위해서, 우리는 처음에 region 안에 있는 이미지 데이터를 CNN에 compatible한 형태로 바꿀 필요가 있다.
