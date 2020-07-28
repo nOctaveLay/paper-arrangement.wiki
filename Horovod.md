@@ -30,5 +30,7 @@ To run on CPUs:
 $ pip install horovod
 ```
 To run on GPUs with NCCL:
-```$ HOROVOD_GPU_OPERATIONS=NCCL pip install horovod```
+```
+$ HOROVOD_GPU_OPERATIONS=NCCL pip install horovod
+```
 
