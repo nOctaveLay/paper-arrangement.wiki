@@ -53,5 +53,13 @@ CNN은 1990년대에 많이 사용되었으나, support vector machine의 부상
 이미지 분류와 물체 탐지에 대한 gap에 다리를 둠으로서 이를 해결했다.
 
 ### 방향성
-처음에, 이 논문은 CNN이 어떻게 PASCAL VOC라는 주제에 대해 object detection을 하는 과제에서 더 높은 성능을 낼 수 있는지에 대해 다룰 것이다.
-이를 설명하고, deep learning으로 localizing object하는 방법과 high-capacity model을 오직 작은 양의 주석화된 탐지 데이터를 가지고 트레이닝 하는 것을 배울 것이다.
+처음에, 이 논문은 CNN이 어떻게 PASCAL VOC라는 주제에 대해 object detection을 하는 과제에서 더 높은 성능을 낼 수 있는지에 대해 HOG와 더 유사한 특징을 기반으로 한 system과 비교하여 다룰 것이다.
+이를 설명하고, deep learning으로 localizing object하는 방법과 high-capacity model을 오직 작은 양의 annotation detection 데이터를 가지고 트레이닝 하는 것을 설명할 것이다.
+
+### localizing
+이미지 분류와 다르게, 이미지 탐색은 물체를 localizing하는 것이 필요하다.
+
+#### 첫 번째 접근 : localization을 regression problem으로 프레임을 씌워보자.
+하지만, Szegedy에서의 연구는 이러한 전략이 현실에서는 잘 되지 않았다고 말했다.
+대안책으로 sliding-window detector를 개발했다.
+CNN은 특히 적어도 20년동안 이러한 방식으로 사용되었다. 
