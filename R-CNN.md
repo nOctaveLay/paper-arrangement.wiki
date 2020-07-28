@@ -28,8 +28,8 @@ R-CNN과 OverFeat에 대한 비교
 
 SIFT와 HOG는 블록 방향 히스토그램이다.
 
-    블록 방향 히스토그램 : 대략적으로 V1에 있는 복잡한 세포들과 결합시킬 수 있는 표현이다.
-    V1 :  영장류의 시각 경로에서 첫번째 대뇌 피질 부위.
+블록 방향 히스토그램 : 대략적으로 V1에 있는 복잡한 세포들과 결합시킬 수 있는 표현이다.
+V1 :  영장류의 시각 경로에서 첫번째 대뇌 피질 부위.
 
 ### 인지는 downstream에 있는 여러 단계로 일어난다.
 
@@ -46,4 +46,12 @@ SIFT와 HOG는 블록 방향 히스토그램이다.
 ### CNN
 neocognitron을 확장하는 모델의 class
 CNN은 1990년대에 많이 사용되었으나, support vector machine의 부상으로 인해 주류에서 밀려나고 말았다.
-2012년, Krizhevsky et al [25]는 CNN에 대한 관심을 다시 일으켰다.
+2012년, Krizhevsky et al [25]는 대체로 더 좋은 이미지 분류의 정확도를 보여줌으로서 CNN에 대한 관심을 다시 일으켰다.
+
+### ImageNet
+주요 이슈 : ImageNet을 사용한 CNN 분류 결과가 어느 정도까지 object detection result를 일반화 할수 있을까?
+이미지 분류와 물체 탐지에 대한 gap에 다리를 둠으로서 이를 해결했다.
+
+### 방향성
+처음에, 이 논문은 CNN이 어떻게 PASCAL VOC라는 주제에 대해 object detection을 하는 과제에서 더 높은 성능을 낼 수 있는지에 대해 다룰 것이다.
+이를 설명하고, deep learning으로 localizing object하는 방법과 high-capacity model을 오직 작은 양의 주석화된 탐지 데이터를 가지고 트레이닝 하는 것을 배울 것이다.
