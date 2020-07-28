@@ -26,18 +26,8 @@ Note: Open MPI 3.1.3 has an issue that may cause hangs. The recommended fix is t
 
 To run on CPUs:
 
-$ pip install horovod
+'''$ pip install horovod'''
+
 To run on GPUs with NCCL:
+'''$ HOROVOD_GPU_OPERATIONS=NCCL pip install horovod'''
 
-$ HOROVOD_GPU_OPERATIONS=NCCL pip install horovod
-This basic installation is good for laptops and for getting to know Horovod.
-
-For more details on installing Horovod with GPU support, read Horovod on GPU.
-
-For the full list of Horovod installation options, read the Installation Guide.
-
-If you want to use Conda, read Building a Conda environment with GPU support for Horovod.
-
-If you want to use Docker, read Horovod in Docker.
-
-To compile Horovod from source, follow the instructions in the Contributor Guide.
