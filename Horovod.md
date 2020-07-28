@@ -26,10 +26,9 @@ Note: Open MPI 3.1.3 has an issue that may cause hangs. The recommended fix is t
 
 To run on CPUs:
 
-'''
+```
 \$ pip install horovod
-'''
-
+```
 To run on GPUs with NCCL:
 '''$ HOROVOD_GPU_OPERATIONS=NCCL pip install horovod'''
 
