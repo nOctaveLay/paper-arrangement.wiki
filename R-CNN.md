@@ -129,6 +129,12 @@ technical detail을 개발하기 전에, R-CNN이 region에서 작동하기 때�
 
 ## Object detection with R-CNN
 object detection system은 3개의 모듈로 구성된다.
-1. category-independent region proposals
-2. large convolutional neural network
+1. category-independent region proposals - detecor에 사용 가능한 detection 후보 집합
+2. large convolutional neural network - 고정된 길이의 특징 벡터를 추출
 3. a set of class specific linear SVMs
+
+### Module design
+**Region proposals** - 최근 연구의 다양성은 category에 독립적인 region proposal을 만들기 위해 method를 제공한다.
+
+**Feature extraction** - 각각의 region proposal에서 Krizhevsky et al.에 의해 묘사된 CNN의 Caffe를 사용한 구현을 사용해서 4096개의 차원을 가진 feature vector를 추출한다. 
+
