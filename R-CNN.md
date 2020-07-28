@@ -50,28 +50,39 @@ V1 :  영장류의 시각 경로에서 첫번째 대뇌 피질 부위.
 
 ### CNN
 neocognitron을 확장하는 모델의 class
+
 CNN은 1990년대에 많이 사용되었으나, support vector machine의 부상으로 인해 주류에서 밀려나고 말았다.
+
 2012년, Krizhevsky et al [25]는 대체로 더 좋은 이미지 분류의 정확도를 보여줌으로서 CNN에 대한 관심을 다시 일으켰다.
 
 ### ImageNet
 주요 이슈 : ImageNet을 사용한 CNN 분류 결과가 어느 정도까지 object detection result를 일반화 할수 있을까?
+
 이미지 분류와 물체 탐지에 대한 gap에 다리를 둠으로서 이를 해결했다.
 
 ### 방향성
 처음에, 이 논문은 CNN이 어떻게 PASCAL VOC라는 주제에 대해 object detection을 하는 과제에서 더 높은 성능을 낼 수 있는지에 대해 HOG와 더 유사한 특징을 기반으로 한 system과 비교하여 다룰 것이다.
+
 이를 설명하고, deep learning으로 localizing object하는 방법과 high-capacity model을 오직 작은 양의 annotation detection 데이터를 가지고 트레이닝 하는 것을 설명할 것이다.
 
 ### localizing
 이미지 분류와 다르게, 이미지 탐색은 물체를 localizing하는 것이 필요하다.
 
 #### 첫 번째 접근 : localization을 regression problem으로 프레임을 씌워보자.
+
 하지만, Szegedy에서의 연구는 이러한 전략이 현실에서는 잘 되지 않았다고 말했다.
+
 대안책으로 sliding-window detector를 개발했다.
+
 CNN은 특히 object category에 한정해서 (예를들면 face나 pedestrian으로서) 적어도 20년동안 이러한 방식으로 사용되었다. 
+
 높은 공간 resolution을 유지하기 위해서, 이런 CNN들은 2개의 convolutional layer와 1개의 pooling layer만 가져야 했다.
 
+
 sliding-window 접근을 적용하는 것을 고려했다. 
+
 하지만, 5개의 convolutional layer를 갖고 있는 R-CNN 네트워크의 높은 곳에 있는 unit들은 input image 안에서 매우 큰 receptive field(195 x 195)와 stride(32 x 32)를 들을 가진다.
+
 이것은 sliding-window 패러다임 안에서 정확한 localization을 만든다.
 
 #### 두 번째 접근 : regions을 사용한 인식 ("recognition using resion") 패러다임 안에서 작동시키는 것
@@ -79,8 +90,11 @@ object detection(object를 판단하는 것)과 semantic segmentation(장면을 
 
 테스트 때, 
 input image를 위해서 2000개의 카테고리에 독립적인 region proposal들을 생성했다.
+
 CNN을 사용해서 각각의 proposal에서 fixed-length feature vector를 추출한다.
+
 그리고 각각의 region을 category에 특징적인 linear SVM으로 분류한다.
+
 
 각 region proposal마다 고정된 사이즈의 CNN input을 계산하기 위해서 단순한 테크닉을 사용한다.
 Figure 1은 method에 대한 개략적인 이해를 보여주고, 결과물의 일부를 highlight한다.
