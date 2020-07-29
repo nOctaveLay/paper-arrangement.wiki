@@ -168,5 +168,17 @@ Fig 2 = random sampling of warped training regions
 
 greedy non-maximum - 우리는 만약 학습된 임계값보다 더 큰 덤수를 획득한 선택된 영역을 가지는 intersection-over-union overlap을 가지면 region을 거절하는 것
 
+**Run-time analysis**
+두개의 특성이 detection을 효과적으로 만든다.
+1. 모든 CNN parameter들이 모든 카테고리를 경유하여 공유된다.
+    * 결과 : region proposal이나 feature를 계산하는데 걸린 시간이 모든 class를 거쳐 분할 상환된다.(amortize)
+    * 유일한 클래스에 특화된 계산은 feature와 SVM weigth 사이의 dot product, 그리고 non-maximum suppression이다.
+
+1. CNN에 의해 계산된 feature vector가 low-demensional하다.
+    * 단, 다른 일반적인 접근하고 비교되었을 때.
+    * bag-of-visual-word로 암호화된 spatial pyramid같은게 있다.
+이런 UVA detection system에서 사용되는 이런 feature들은 논문에서 나온 것들보다 크기를 더 키우는 두개의 order가 있다.
 
 
+## 추가 조사 필요한 것
+* non-maximum suppression
