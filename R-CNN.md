@@ -259,6 +259,8 @@ SegDPM은 DPM detector와 semantic segmentation system의 output과 결합한 �
 
 region을 분류하기 위해서, UVA는 4개의 공간 피라미드 (spatial pyramid)를 만들었다. 그리고 그것을 각각의 벡터가 4000개의 단어로 되어있는 codebook으로 양자화 되어있는 densely sampled SIFT, Extended OpponentSIFT, 그리고 RGB-SIFT descriptor로 만들었다. 
 
+
+
 ## 추가 조사 필요한 것
 * mAP
 * UVA system
