@@ -152,7 +152,21 @@ size와 후보 지역(candidate region)의 가로 세로 비율 (aspect ratio)�
 
 감싸는 것에 앞서, 우리는 tight bounding box를 팽창시킨다.
 
-감싸는 사이즈에, 정확히 감싸진 이미지의 p 픽셀들이 있다.
+감싸는 사이즈에, 원래의 box 주위에 정확히 감싸진 이미지 context의 p 픽셀들이 있다. (이 논문에서 p = 16이다)
 Fig 2 = random sampling of warped training regions
 
 ### Test-time detection
+2000개에 가까운 region proposal을 추출하기 위해서 test image에서 selective search를 돌렸다.
+
+(이 논문에서는 모든 실험에서 selective search의 fast mode를 사용했다.)
+
+각각의 proposal을 감싸고, feature를 계산하기 위해서 CNN을 통해서 forward propagate를 시켰다.
+
+각각의 클래스를 위해서 각각의 추출된 feature vector에 그런 클래스를 위해 학습된 SVM을 사용해서 점수를 매겼다.
+
+이미지 안에서 모든 점수가 매겨진 region이 주어지면, greedy non-maximum suppression을 (각각의 클래스에 독립적으로) 적용했다.
+
+greedy non-maximum - 우리는 만약 학습된 임계값보다 더 큰 덤수를 획득한 선택된 영역을 가지는 intersection-over-union overlap을 가지면 region을 거절하는 것
+
+
+
