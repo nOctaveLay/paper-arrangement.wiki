@@ -176,13 +176,23 @@ greedy non-maximum - 우리는 만약 학습된 임계값보다 더 큰 덤수�
     * image를 위한 모든 dot product는 single matrix-matrix product로 일괄처리 (batch)된다.
     * feature matrix는 일반적으로 2000 x 4096
     * SVM weight matrix는 4096 x N (N은 class의 갯수)
-    * 이러한 분석은 R-CNN이 hashing 같은 기술로 근사화 해야 하는 것 없이 수많은 object의 class를 증가시킬 수 있다는 것을 보여준다.
+
 1. CNN에 의해 계산된 feature vector가 low-demensional하다.
+    * 위의 분석은 R-CNN이 hashing 같은 기술로 근사화 해야 하는 것 없이 수많은 object의 class를 증가시킬 수 있다는 것을 보여준다.
+    * 100k class가 있다 할지라도, 오직 10초만 걸린다. 이건 단순히 region proposal이나 공유된 feature을 사용한다고 얻어지는 결과가 아니다.
+    * UVA system은, high-dimensional feature 때문에  크기를 더 줄이는 2개의 순서가 있다. 이는 134GB 메모리를 필요로 하고, 저장하는데 100K linear predictor를 요구한다.
+    * 반면에 R-CNN은 1.5GB 메모리만 필요로 한다.
     * 단, 다른 일반적인 접근하고 비교되었을 때.
     * bag-of-visual-word로 암호화된 spatial pyramid같은게 있다.
 이런 UVA detection system에서 사용되는 이런 feature들은 논문에서 나온 것들보다 크기를 더 키우는 두개의 order가 있다.
 
+scalable detection에서 DPM과 hashing을 사용하는 Dean et al의 최근 연구와 R-CNN을 대조해보는 것은 흥미롭다.
+Dean et al. 연구는 10k개의 distractor class들을 소개할 때 VOC 2007에서 16%의 mAP와 이미지를 읽는데 5분의 시간이 걸린다.
+    
+
 
 ## 추가 조사 필요한 것
+* mAP
+* UVA system
 * non-maximum suppression
 * intersection-over-union
