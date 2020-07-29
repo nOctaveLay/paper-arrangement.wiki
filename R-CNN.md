@@ -208,6 +208,29 @@ CNN의 ImageNet에 특화된 100가지 방법 classification layer를 랜덤하�
     2. ILSVRC2013에서, N = 200이다.
 우리는 모든 region proposal을 ground-truth box는 positive들로, box의 class나 나머지는 negative로 다루면서 0.5 IoU overlap 이상으로 다룬다.
 
+SGD를 0.001의 learning rate로 시작한다. (처음 선행 학습률의 1/10정도) 이건 fine-tuning이 초기화를 방해하는 것이 아니라 progress를 만들 수 있도록 한다. 
+ 
+각각의 SGD iteration 동안, 균일하게 32개의 positive window (모든 클래스에 대함)들과 128 사이즈의 mini batch를 구축할 96개의 백그라운드 윈도우를 샘플링했다.
+
+우리는 sampling을 positive window로 편향했다. 이는 백그라운드와 구분되기엔 극단적으로 어려웠기 때문이다.
+
+**Object category classifier**
+차를 detect하는데 있어 binary classifier로 훈련하는 것을 생각해보자.
+
+차를 둘러싼 tight한 이미지 region은 positive example일 것이다.
+
+유사하게, background region, 차랑 아무 관련도 없는 곳,은 negative example일 것이다.
+
+좀 덜 명확한 것은 차를 부분적으로 감싸고 있는 지역은 어떻게 label할 것인가 이다.
+
+이 문제를 region이 negative로 정해진 IoU overlap threshold를 가지고 풀려고 한다. 
+
+overlap threshold, 0.3은 validation set인 {0,0.1, ... , 0.5} 안에서 grid search에 의해 선정된다. 
+
+이런 threshold를 조심스럽게 선택하는 것은 중요하다. 0.5로 세팅하면, mAP가 5 point까지 줄어든다. 0으로 선택하면, mAP가 4 point까지 줄어든다.
+
+positive example은 단순히 각각의 클래스의 ground-truth bounding box로 정의된다.
+
 ## 추가 조사 필요한 것
 * mAP
 * UVA system
