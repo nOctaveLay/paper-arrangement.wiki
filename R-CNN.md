@@ -241,7 +241,7 @@ Hard negative mining 은 빠르게 수렴된다. 그리고 실제로 모든 이�
 
 Appendix B에서 왜 positive와 negative example이 SVM에 비해 fine-tuning에서 다르게 정의되는 지를 논의할 것이다. 우리는 훈련 하는데 단순히 fine-tuned CNN의 최종 softmax layer에서 나온 output을 사용하는 것 보다 detection SVM으로 훈련시키는 것에 대한 것을 포함한 trade off를 논의할 것이다.
 
-## Results on PASCAL VOC 2010-12
+### Results on PASCAL VOC 2010-12
 PASCAL VOC의 가장 좋은 시도를 따르면 [15], 우리는 모든 디자인 결정과 VOC 2007 dataset에 있는 hyperparameter를 확인해야한다.
 
 VOC 2010-12 dataset의 최종 결과물에서, VOC 2012 훈련에 있는 CNN을 잘 조정했다. 
@@ -267,7 +267,7 @@ Classification은 histogram intersection kernal SVM으로 작동된다.
 
 우리의 방법은 VOC 2011/12 테스트에서 유사한 성능을 얻는다.
 
-## Results on ILSVRC2013 detection
+### Results on ILSVRC2013 detection
 
 200개 클래스로 되어있는 ILSVRC2013 detection dataset에서 PASCAL VOC에서 돌렸던 것과 같은 system hyperparameter R-CNN을 돌렸다. 우리는 ILSVRC2013 evaluation server에서 2번밖에 안돌린 테스트 결과를 제출하는 것에 대해 같은 protocol을 사용했다. 한 번은 bounding box regression을 사용하고, 한 번은 사용하지 않았다.
 
