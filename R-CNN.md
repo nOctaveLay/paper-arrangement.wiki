@@ -231,6 +231,14 @@ overlap threshold, 0.3은 validation set인 {0,0.1, ... , 0.5} 안에서 grid se
 
 positive example은 단순히 각각의 클래스의 ground-truth bounding box로 정의된다.
 
+일단 feature은 추출되고, training label은 적용된다. SVM을 클래스마다 최적화한다.
+
+training data가 메모리에 맞추기에 너무 크기 때문에, 우리는 standard hard negative mining method를 적용시켰다[17,37].
+
+Hard negative mining 은 빠르게 수렴된다. 그리고 실제로 모든 이미지에 오직 하나의 pass만 거치면 mAP는 증가를 멈춘다.
+
+Appendix B에서 왜 positive와 negative example이 SVM에 비해 fine-tuning에서 다르게 정의되는 지를 논의할 것이다. 우리는 훈련 하는데 detection SVM을 단순히 fine-tuned CNN의 최종 softmax layer에서 나온 output을 사용하는 지 
+
 ## 추가 조사 필요한 것
 * mAP
 * UVA system
