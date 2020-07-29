@@ -143,3 +143,16 @@ Feature은 5개의 convolutional layer와 2개의 fully connected layer를 통�
 더 자세한 언급 [24,25]번 논문 참조
 
 region proposal을 위한 feature를 계산하기 위해서, 우리는 처음에 region 안에 있는 이미지 데이터를 CNN에 compatible한 형태로 바꿀 필요가 있다.
+
+CNN은 227 x 277 픽셀 사이즈로 input 픽셀 사이즈가 고정되어있다.
+
+임의의 형태를 한 region의 가능한 많은 변형 중에서, 가장 단순한 방법으로 최적화시켰다.
+
+size와 후보 지역(candidate region)의 가로 세로 비율 (aspect ratio)에도 불구하고, 우리는 모든 pixel을 요구되는 사이즈에 매우 tight한 bounding box로 감쌌다.
+
+감싸는 것에 앞서, 우리는 tight bounding box를 팽창시킨다.
+
+감싸는 사이즈에, 정확히 감싸진 이미지의 p 픽셀들이 있다.
+Fig 2 = random sampling of warped training regions
+
+### Test-time detection
