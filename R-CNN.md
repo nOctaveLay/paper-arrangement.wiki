@@ -166,14 +166,17 @@ Fig 2 = random sampling of warped training regions
 
 이미지 안에서 모든 점수가 매겨진 region이 주어지면, greedy non-maximum suppression을 (각각의 클래스에 독립적으로) 적용했다.
 
-greedy non-maximum - 우리는 만약 학습된 임계값보다 더 큰 덤수를 획득한 선택된 영역을 가지는 intersection-over-union overlap을 가지면 region을 거절하는 것
+greedy non-maximum - 우리는 만약 학습된 임계값보다 더 큰 덤수를 획득한 선택된 영역을 가지는 intersection-over-union(IoU) overlap을 가지면 region을 거절하는 것
 
 **Run-time analysis**
 두개의 특성이 detection을 효과적으로 만든다.
 1. 모든 CNN parameter들이 모든 카테고리를 경유하여 공유된다.
     * 결과 : region proposal이나 feature를 계산하는데 걸린 시간이 모든 class를 거쳐 분할 상환된다.(amortize)
-    * 유일한 클래스에 특화된 계산은 feature와 SVM weigth 사이의 dot product, 그리고 non-maximum suppression이다.
-
+    * 유일한 클래스에 특화된 계산은 feature와 SVM weigth, non-maximum suppression 사이의 dot product
+    * image를 위한 모든 dot product는 single matrix-matrix product로 일괄처리 (batch)된다.
+    * feature matrix는 일반적으로 2000 x 4096
+    * SVM weight matrix는 4096 x N (N은 class의 갯수)
+    * 이러한 분석은 R-CNN이 hashing 같은 기술로 근사화 해야 하는 것 없이 수많은 object의 class를 증가시킬 수 있다는 것을 보여준다.
 1. CNN에 의해 계산된 feature vector가 low-demensional하다.
     * 단, 다른 일반적인 접근하고 비교되었을 때.
     * bag-of-visual-word로 암호화된 spatial pyramid같은게 있다.
@@ -182,3 +185,4 @@ greedy non-maximum - 우리는 만약 학습된 임계값보다 더 큰 덤수�
 
 ## 추가 조사 필요한 것
 * non-maximum suppression
+* intersection-over-union
