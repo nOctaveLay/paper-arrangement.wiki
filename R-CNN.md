@@ -259,6 +259,22 @@ SegDPM은 DPM detector와 semantic segmentation system의 output과 결합한 �
 
 region을 분류하기 위해서, UVA는 4개의 공간 피라미드 (spatial pyramid)를 만들었다. 그리고 그것을 각각의 벡터가 4000개의 단어로 되어있는 codebook으로 양자화 되어있는 densely sampled SIFT, Extended OpponentSIFT, 그리고 RGB-SIFT descriptor로 만들었다. 
 
+Classification은 histogram intersection kernal SVM으로 작동된다.
+
+대부분의 multi-feature와 non-linear kernel SVM 접근을 대조했을 때, 우리는 35.1%에서 53.7%까지 mAP에서 커다란 향상을 얻을 수 있었다. 
+
+우리의 방법은 VOC 2011/12 테스트에서 유사한 성능을 얻는다.
+
+## Results on ILSVRC2013 detection
+
+200개 클래스로 되어있는 ILSVRC2013 detection dataset에서 PASCAL VOC에서 돌렸던 것과 같은 system hyperparameter R-CNN을 돌렸다. 우리는 ILSVRC2013 evaluation server에서 2번밖에 안돌린 테스트 결과를 제출하는 것에 대해 같은 protocol을 사용했다. 한 번은 bounding box regression을 사용하고, 한 번은 사용하지 않았다.
+
+Figure 3은 R-CNN과 ILSVRC 2013 대회에 나왔던 다른 참가자들을 비교한다. 그리고 다음 경쟁자 OverFeat과의 비교도 보여준다. R-CNN은 mAP를 31.4% 얻었다. 이것은 2위를 차지한 OverFeat가 24.3%를 차지한 것보다 훨씬 앞섰다.
+
+class 당 AP distribution을 알아보기 위해서, box plot이 제안되고 AP 당 class table은 Table 8에 있는 논문의 끝을 다른다. 대부분의 경쟁자들은 (OverFeat, NEC-MU, UvA-Euvision, Toronto A, UIUC-IFP) 그들이 어떻게 CNN이 object detection에 적용될 수 있는지를 보여주는 중요한 뉘앙스를 보여주면서 convolutional neural network를 사용했다.  이는 매우 다른 결과를 가져왔다.
+
+Section 4에서, 우리는 ILSVRC2013 detection dataset에 대한 개요를 줄 것이고, R-CNN을 사용하면서 우리가 내린 선택에 대해 detail을 제공할 것이다.
+
 
 
 ## 추가 조사 필요한 것
