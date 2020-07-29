@@ -187,12 +187,30 @@ greedy non-maximum - 우리는 만약 학습된 임계값보다 더 큰 덤수�
 이런 UVA detection system에서 사용되는 이런 feature들은 논문에서 나온 것들보다 크기를 더 키우는 두개의 order가 있다.
 
 scalable detection에서 DPM과 hashing을 사용하는 Dean et al의 최근 연구와 R-CNN을 대조해보는 것은 흥미롭다.
-Dean et al. 연구는 10k개의 distractor class들을 소개할 때 VOC 2007에서 16%의 mAP와 이미지를 읽는데 5분의 시간이 걸린다.
-    
 
+Dean et al. 연구는 10k개의 distractor class들을 소개할 때 VOC 2007에서 16%의 mAP와 이미지를 읽는데 5분의 시간이 걸린다.
+
+우리의 연구로는, 10k의 detector가 CPU하나에서 1분만에 실행 가능하다. 어떠한 approximation도 만들어지지 않기 때문에 mAP는 89퍼로 유지한다.
+
+## Training
+**Supervised pre-training**
+image-level annotation만 사용해서 차별적으로 큰 임의적인 dataset에서 CNN을 미리 훈련시켰다.
+
+선 학습은 open source Caffe CNN 라이브러리를 사용해서 수행되었다.
+
+짧게, 이 논문의 CNN은 Krizhevsky et al의 성능에서 top-1 error rate가 2.2 percent point 높을 정도로 거의 일치한다. 이런 불일치는 학습 과정이 단순화됬기 때문이다.
+
+**Domain-specific fine-tuning**
+CNN을 새로운 과제(detection)과 새로운 도메인(warped proposal window)에 적용시킴으로서, 오직 warped region proposal만을 사용해서 CNN parameter에 대해 stochastic gradient descent (SGD) training을 지속한다.
+
+CNN의 ImageNet에 특화된 100가지 방법 classification layer를 랜덤하게 초기화 된 (N+1) 방법 classification layer로 대체한 것과는 다르게, (N은 object class의 수에 background로 1개를 더한 갯수) CNN 구조는 변하지 않는다.
+    1. VOC에서, N = 20이다.
+    2. ILSVRC2013에서, N = 200이다.
+우리는 모든 region proposal을 ground-truth box는 positive들로, box의 class나 나머지는 negative로 다루면서 0.5 IoU overlap 이상으로 다룬다.
 
 ## 추가 조사 필요한 것
 * mAP
 * UVA system
 * non-maximum suppression
 * intersection-over-union
+* stochastic gradient descent (SGD)
