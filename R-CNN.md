@@ -204,8 +204,10 @@ image-level annotation만 사용해서 차별적으로 큰 임의적인 dataset�
 CNN을 새로운 과제(detection)과 새로운 도메인(warped proposal window)에 적용시킴으로서, 오직 warped region proposal만을 사용해서 CNN parameter에 대해 stochastic gradient descent (SGD) training을 지속한다.
 
 CNN의 ImageNet에 특화된 100가지 방법 classification layer를 랜덤하게 초기화 된 (N+1) 방법 classification layer로 대체한 것과는 다르게, (N은 object class의 수에 background로 1개를 더한 갯수) CNN 구조는 변하지 않는다.
+
     1. VOC에서, N = 20이다.
     2. ILSVRC2013에서, N = 200이다.
+
 우리는 모든 region proposal을 ground-truth box는 positive들로, box의 class나 나머지는 negative로 다루면서 0.5 IoU overlap 이상으로 다룬다.
 
 SGD를 0.001의 learning rate로 시작한다. (처음 선행 학습률의 1/10정도) 이건 fine-tuning이 초기화를 방해하는 것이 아니라 progress를 만들 수 있도록 한다. 
